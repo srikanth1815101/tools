@@ -7,62 +7,39 @@ description: "Your personal command center. Access favourite tools and recently 
 <div class="min-h-screen bg-gray-50 dark:bg-[#0A0E27] font-sans pb-16">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 md:pt-6 space-y-8 md:space-y-10 animate-fade-in-up">
 
-    <!-- ═══ 1. PROFILE HEADER (slim) ═══ -->
-    <div class="relative bg-white dark:bg-[#141B3D] rounded-2xl p-4 sm:p-5 border border-gray-200/80 dark:border-gray-700/50 shadow-sm overflow-hidden">
-      <div class="absolute -top-32 -right-32 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-32 -left-32 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <!-- ═══ 1. GREETING (same style as CSRGO DSA) ═══ -->
+    <div class="relative pt-2 sm:pt-4">
+      <div class="absolute -top-20 -left-20 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
-      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <!-- Avatar + greeting -->
-        <div class="flex items-center gap-3 sm:gap-4 min-w-0">
-          <div id="profile-avatar" class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-xl sm:rounded-2xl bg-gradient-to-br from-purple-500 to-blue-600 text-white flex items-center justify-center text-xl sm:text-2xl font-black shadow-md shadow-purple-500/25 select-none">E</div>
-
-          <div class="min-w-0 flex-1">
-            <!-- Display mode -->
-            <div id="name-display" class="flex items-center gap-1.5 min-w-0">
-              <h1 class="min-w-0 text-xl sm:text-2xl md:text-3xl font-black text-gray-900 dark:text-white tracking-tight leading-tight break-words">
-                Hello, <span id="profile-name" class="bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-blue-600">Explorer</span>
-              </h1>
-              <button type="button" id="edit-name-btn" onclick="startEditName()" title="Edit your name" aria-label="Edit your name"
-                class="shrink-0 w-8 h-8 rounded-lg text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-500/10 flex items-center justify-center transition-colors">
-                <i data-lucide="pencil" class="w-4 h-4"></i>
-              </button>
-            </div>
-
-            <!-- Edit mode -->
-            <form id="name-form" class="hidden items-center gap-2" onsubmit="saveName(event)">
-              <input id="name-input" type="text" maxlength="24" autocomplete="nickname" placeholder="Your name"
-                class="min-w-0 w-full max-w-xs px-3 py-1.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#0F1535] text-gray-900 dark:text-white text-base font-bold focus:outline-none focus:ring-2 focus:ring-purple-500/40 focus:border-purple-400" />
-              <button type="submit" title="Save" aria-label="Save name"
-                class="shrink-0 w-9 h-9 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white flex items-center justify-center shadow-md shadow-purple-500/20 hover:shadow-lg transition-shadow">
-                <i data-lucide="check" class="w-4 h-4"></i>
-              </button>
-              <button type="button" onclick="cancelEditName()" title="Cancel" aria-label="Cancel"
-                class="shrink-0 w-9 h-9 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white flex items-center justify-center transition-colors">
-                <i data-lucide="x" class="w-4 h-4"></i>
-              </button>
-            </form>
-
-            <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">Your favourites and history, saved in this browser</p>
-          </div>
-        </div>
-
-        <!-- Stats as compact chips -->
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <a href="#favourites" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F8FAFC] dark:bg-[#0F1535] border border-gray-200/80 dark:border-gray-700/50 text-xs sm:text-sm text-gray-600 dark:text-gray-300 hover:border-amber-300 dark:hover:border-amber-500/50 transition-colors">
-            <i data-lucide="star" class="w-3.5 h-3.5 text-amber-500 fill-current shrink-0"></i>
-            <span id="stat-favs" class="font-bold text-gray-900 dark:text-white">0</span> <span id="stat-favs-label">favourites</span>
-          </a>
-          <a href="#recent" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F8FAFC] dark:bg-[#0F1535] border border-gray-200/80 dark:border-gray-700/50 text-xs sm:text-sm text-gray-600 dark:text-gray-300 hover:border-blue-300 dark:hover:border-blue-500/50 transition-colors">
-            <i data-lucide="history" class="w-3.5 h-3.5 text-blue-500 shrink-0"></i>
-            <span id="stat-recent" class="font-bold text-gray-900 dark:text-white">0</span> recent
-          </a>
-          <a href="/tools/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F8FAFC] dark:bg-[#0F1535] border border-gray-200/80 dark:border-gray-700/50 text-xs sm:text-sm text-gray-600 dark:text-gray-300 hover:border-purple-300 dark:hover:border-purple-500/50 transition-colors">
-            <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-purple-500 shrink-0"></i>
-            <span id="stat-tools" class="font-bold text-gray-900 dark:text-white">0</span> tools
-          </a>
-        </div>
+      <!-- Display mode -->
+      <div id="name-display" class="relative">
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-black text-gray-900 dark:text-white tracking-tight leading-[1.1] break-words">
+          Hello, <span id="profile-name" class="bg-clip-text text-transparent bg-gradient-to-r from-blue-500 to-purple-600">Explorer</span>!
+          <span class="inline-block" aria-hidden="true">👋</span>
+          <button type="button" id="edit-name-btn" onclick="startEditName()" title="Edit your name" aria-label="Edit your name"
+            class="inline-flex align-middle w-9 h-9 sm:w-10 sm:h-10 rounded-xl text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-500/10 items-center justify-center transition-colors">
+            <i data-lucide="pencil" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          </button>
+        </h1>
       </div>
+
+      <!-- Edit mode -->
+      <form id="name-form" class="relative hidden items-center gap-2 max-w-md" onsubmit="saveName(event)">
+        <input id="name-input" type="text" maxlength="24" autocomplete="nickname" placeholder="Your name"
+          class="min-w-0 w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#0F1535] text-gray-900 dark:text-white text-xl sm:text-2xl font-black focus:outline-none focus:ring-2 focus:ring-purple-500/40 focus:border-purple-400" />
+        <button type="submit" title="Save" aria-label="Save name"
+          class="shrink-0 w-11 h-11 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white flex items-center justify-center shadow-md shadow-purple-500/20 hover:shadow-lg transition-shadow">
+          <i data-lucide="check" class="w-5 h-5"></i>
+        </button>
+        <button type="button" onclick="cancelEditName()" title="Cancel" aria-label="Cancel"
+          class="shrink-0 w-11 h-11 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white flex items-center justify-center transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </form>
+
+      <p class="relative text-base sm:text-lg text-gray-600 dark:text-gray-400 mt-3 max-w-2xl">
+        Your personal command center. Pin your favourite tools and pick up where you left off.
+      </p>
     </div>
 
     <!-- ═══ 2. FAVOURITE TOOLS ═══ -->
@@ -191,7 +168,6 @@ description: "Your personal command center. Access favourite tools and recently 
   function renderName() {
     const name = getName();
     document.getElementById('profile-name').textContent = name;
-    document.getElementById('profile-avatar').textContent = name.charAt(0).toUpperCase();
   }
 
   function startEditName() {
@@ -227,8 +203,6 @@ description: "Your personal command center. Access favourite tools and recently 
     const empty = document.getElementById('favourites-empty');
     const favs = window.toolsDB ? await window.toolsDB.getAllFavourites() : [];
     profileFavIds = new Set(favs.map(f => f.id));
-    document.getElementById('stat-favs').textContent = favs.length;
-    document.getElementById('stat-favs-label').textContent = favs.length === 1 ? 'favourite' : 'favourites';
 
     if (!favs.length) {
       grid.classList.add('hidden');
@@ -260,7 +234,6 @@ description: "Your personal command center. Access favourite tools and recently 
     const empty = document.getElementById('recent-empty');
     const clearBtn = document.getElementById('clear-recent-btn');
     const recents = window.toolsDB ? await window.toolsDB.getAllRecent(12) : [];
-    document.getElementById('stat-recent').textContent = recents.length;
 
     if (!recents.length) {
       grid.classList.add('hidden');
@@ -331,7 +304,6 @@ description: "Your personal command center. Access favourite tools and recently 
   /* ---------- init ---------- */
   document.addEventListener('DOMContentLoaded', async () => {
     renderName();
-    document.getElementById('stat-tools').textContent = (window.tools || []).length;
     document.getElementById('name-input').addEventListener('keydown', e => {
       if (e.key === 'Escape') cancelEditName();
     });
