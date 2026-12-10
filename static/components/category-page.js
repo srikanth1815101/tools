@@ -1,9 +1,30 @@
 /**
  * CSRGO Tools - Category Page Component
  * Renders category hero section, grid of tools in that category, and other categories section.
+ * Mobile-first: single column on phones, widening to 2/3 columns.
  */
 
 let isCategoryPageRendered = false;
+
+// Accent colour per category (Tailwind colour names; CDN JIT picks up the generated classes)
+const CATEGORY_ACCENTS = {
+  "image-tools": "emerald",
+  "text-tools": "blue",
+  "developer-tools": "orange",
+  "math-calculators": "rose",
+  "unit-converters": "amber",
+  "security-tools": "indigo"
+};
+
+function getCategoryAccent(categoryId) {
+  return CATEGORY_ACCENTS[categoryId] || "blue";
+}
+
+// Each tool's own colour comes from its "bg-<color>-50" class in app.js
+function getToolAccent(tool) {
+  const match = (tool.color || "").match(/bg-([a-z]+)-50/);
+  return match ? match[1] : "blue";
+}
 
 function initCategoryPage(categoryId, title, description, icon, color) {
   if (isCategoryPageRendered) return;
@@ -13,36 +34,52 @@ function initCategoryPage(categoryId, title, description, icon, color) {
   const pageTitle = title || (cat ? cat.name : categoryId);
   const pageDesc = description || (cat ? cat.description : getCategoryDescription(categoryId));
   const pageIcon = icon || (cat ? cat.icon : "grid");
+  const a = getCategoryAccent(categoryId);
+  const toolCount = (window.tools || []).filter(t => t.category === categoryId).length;
 
   document.title = `${pageTitle} - CSRGO Tools`;
 
   const heroEl = document.getElementById("categoryHeroSection");
   if (heroEl) {
-    heroEl.className = "text-center relative";
+    heroEl.className = "relative";
     heroEl.innerHTML = `
-      <div class="flex justify-center mb-6">
-        <div class="w-16 h-16 rounded-2xl gradient-bg flex items-center justify-center animate-float shadow-lg shadow-purple-500/20">
-          <i data-lucide="${pageIcon}" class="w-10 h-10 text-white"></i>
+      <div class="relative overflow-hidden rounded-3xl border border-${a}-100 dark:border-${a}-500/20 bg-gradient-to-br from-${a}-50 via-white to-white dark:from-${a}-500/10 dark:via-[#141B3D] dark:to-[#141B3D] p-5 sm:p-8 md:p-10 shadow-sm">
+        <div class="absolute -top-16 -right-16 w-48 h-48 sm:w-64 sm:h-64 rounded-full bg-${a}-400/20 blur-3xl pointer-events-none"></div>
+
+        <!-- Breadcrumb -->
+        <nav class="relative flex items-center gap-1.5 text-xs sm:text-sm text-gray-500 dark:text-gray-400 mb-5 sm:mb-6" aria-label="Breadcrumb">
+          <a href="/" class="hover:text-${a}-600 dark:hover:text-${a}-400 transition-colors">Home</a>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 shrink-0"></i>
+          <a href="/tools/" class="hover:text-${a}-600 dark:hover:text-${a}-400 transition-colors">Tools</a>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 shrink-0"></i>
+          <span class="font-semibold text-gray-700 dark:text-gray-200 truncate">${pageTitle}</span>
+        </nav>
+
+        <div class="relative flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-2xl bg-gradient-to-br from-${a}-400 to-${a}-600 text-white flex items-center justify-center shadow-lg shadow-${a}-500/30">
+            <i data-lucide="${pageIcon}" class="w-7 h-7 sm:w-8 sm:h-8"></i>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-gray-900 dark:text-white leading-tight">
+              ${pageTitle}
+            </h1>
+            <p class="mt-2 text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl">
+              ${pageDesc}
+            </p>
+          </div>
         </div>
-      </div>
-      <h1 class="text-4xl md:text-5xl lg:text-6xl font-black mb-4 animate-fade-in animate-hero-heading tracking-tight" style="animation-delay:0.2s;">
-        <span class="gradient-logo-text">${pageTitle}</span>
-      </h1>
-      <p class="text-base md:text-lg text-gray-600 dark:text-gray-400 mb-8 max-w-3xl mx-auto leading-relaxed">
-        ${pageDesc}
-      </p>
-      <div class="flex flex-wrap justify-center gap-2 mb-4 animate-fade-in animate-hero-search" style="animation-delay:0.6s;">
-        <div class="flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-[#141B3D] border border-gray-100 dark:border-gray-700/50 rounded-full shadow-sm whitespace-nowrap text-gray-700 dark:text-gray-300">
-          <i data-lucide="shield" class="w-4 h-4 text-green-500"></i>
-          <span class="text-xs md:text-sm font-medium">Secure Tools</span>
-        </div>
-        <div class="flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-[#141B3D] border border-gray-100 dark:border-gray-700/50 rounded-full shadow-sm whitespace-nowrap text-gray-700 dark:text-gray-300">
-          <i data-lucide="zap" class="w-4 h-4 text-yellow-500"></i>
-          <span class="text-xs md:text-sm font-medium">Instant Results</span>
-        </div>
-        <div class="flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-[#141B3D] border border-gray-100 dark:border-gray-700/50 rounded-full shadow-sm whitespace-nowrap text-gray-700 dark:text-gray-300">
-          <i data-lucide="globe" class="w-4 h-4 text-blue-500"></i>
-          <span class="text-xs md:text-sm font-medium">Browser-based</span>
+
+        <!-- Stat chips -->
+        <div class="relative flex flex-wrap gap-2 mt-5 sm:mt-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-${a}-500 text-white text-xs sm:text-sm font-bold shadow-sm shadow-${a}-500/30">
+            <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> ${toolCount} tools
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 dark:bg-white/5 border border-gray-200/80 dark:border-gray-700/60 text-gray-700 dark:text-gray-300 text-xs sm:text-sm font-semibold">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-500"></i> 100% client-side
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 dark:bg-white/5 border border-gray-200/80 dark:border-gray-700/60 text-gray-700 dark:text-gray-300 text-xs sm:text-sm font-semibold">
+            <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-500"></i> Instant results
+          </span>
         </div>
       </div>
     `;
@@ -55,21 +92,31 @@ function initCategoryPage(categoryId, title, description, icon, color) {
   renderTools(categoryId);
 }
 
+function renderCategoryToolCard(tool) {
+  const c = getToolAccent(tool);
+  const href = tool.url.startsWith("/") ? tool.url : "/" + tool.url;
+  return `
+    <a href="${href}" class="group relative flex items-center gap-3.5 p-3.5 sm:p-4 bg-white dark:bg-[#141B3D] rounded-2xl border border-gray-100 dark:border-gray-700/50 shadow-sm hover:shadow-lg hover:shadow-${c}-500/15 hover:-translate-y-0.5 hover:border-${c}-300 dark:hover:border-${c}-500/50 active:scale-[0.99] transition-all duration-300 overflow-hidden">
+      <span class="absolute inset-0 bg-gradient-to-r from-${c}-50/80 to-transparent dark:from-${c}-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></span>
+      <div class="relative w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-xl bg-gradient-to-br from-${c}-400 to-${c}-600 text-white flex items-center justify-center shadow-md shadow-${c}-500/30 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+        <i data-lucide="${tool.icon || "wrench"}" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+      </div>
+      <div class="relative min-w-0 flex-1">
+        <h3 class="text-sm sm:text-base font-bold text-gray-900 dark:text-white truncate group-hover:text-${c}-600 dark:group-hover:text-${c}-400 transition-colors">${tool.name}</h3>
+        <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 truncate mt-0.5">${tool.description}</p>
+      </div>
+      <i data-lucide="chevron-right" class="relative w-5 h-5 shrink-0 text-gray-300 dark:text-gray-600 group-hover:text-${c}-500 group-hover:translate-x-0.5 transition-all"></i>
+    </a>
+  `;
+}
+
 function renderTools(categoryId) {
   const toolsList = (window.tools || []).filter(t => t.category === categoryId);
   const grid = document.getElementById("tools-grid");
   if (!grid) return;
 
   if (toolsList.length !== 0) {
-    grid.innerHTML = toolsList
-      .map(
-        (tool, idx) => `
-      <div class="bg-white dark:bg-[#141B3D] rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700/50 p-5 transition-all duration-300 hover:shadow-md hover:border-blue-200 dark:hover:border-blue-800">
-        ${window.renderToolItem(tool, idx)}
-      </div>
-    `
-      )
-      .join("");
+    grid.innerHTML = toolsList.map(renderCategoryToolCard).join("");
 
     if (window.lucide) {
       lucide.createIcons();
@@ -98,33 +145,32 @@ function renderOtherCategories(currentCategoryId) {
   if (!otherContainer) return;
 
   otherContainer.innerHTML = `
-    <div class="text-center mb-10">
-      <h2 class="text-2xl md:text-4xl font-extrabold mb-3">
-        <span class="gradient-logo-text">Browse Other Categories</span>
-      </h2>
-      <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-sm md:text-base">
-        Explore our collection of powerful tools organized by category
-      </p>
+    <div class="flex items-end justify-between gap-4 mb-4 sm:mb-6">
+      <div>
+        <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white">Other Categories</h2>
+        <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">Explore more tool collections</p>
+      </div>
+      <a href="/tools/" class="shrink-0 inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-blue-600 dark:text-blue-400 hover:underline">
+        All tools <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
       ${otherCats
-        .map(
-          cat => `
-        <div class="bg-white dark:bg-[#141B3D] rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700/50 p-6 transition-all duration-300 hover:shadow-md hover:border-blue-200 dark:hover:border-blue-800 flex flex-col justify-between">
-          <div class="flex flex-col items-center text-center">
-            <div class="w-12 h-12 rounded-xl flex items-center justify-center ${cat.color} mb-4">
-              <i data-lucide="${cat.icon}" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-lg md:text-xl font-bold mb-2 text-gray-900 dark:text-white">${cat.name}</h3>
-            <p class="text-gray-600 dark:text-gray-400 text-sm mb-4 leading-relaxed">${cat.description}</p>
+        .map(cat => {
+          const a = getCategoryAccent(cat.id);
+          const count = (window.tools || []).filter(t => t.category === cat.id).length;
+          return `
+        <a href="/categories/${cat.id}/" class="group flex flex-col items-start gap-3 p-4 max-md:[&:last-child:nth-child(odd)]:col-span-2 bg-white dark:bg-[#141B3D] rounded-2xl border border-gray-100 dark:border-gray-700/50 shadow-sm hover:shadow-lg hover:shadow-${a}-500/15 hover:-translate-y-0.5 hover:border-${a}-300 dark:hover:border-${a}-500/50 active:scale-[0.98] transition-all duration-300">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-${a}-400 to-${a}-600 text-white flex items-center justify-center shadow-md shadow-${a}-500/30 group-hover:scale-110 transition-transform duration-300">
+            <i data-lucide="${cat.icon}" class="w-5 h-5"></i>
           </div>
-          <a href="/categories/${cat.id}/" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 font-semibold text-sm hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors">
-            <span>View all tools</span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </a>
-        </div>
-      `
-        )
+          <div class="min-w-0 w-full">
+            <h3 class="text-sm sm:text-base font-bold text-gray-900 dark:text-white leading-snug group-hover:text-${a}-600 dark:group-hover:text-${a}-400 transition-colors">${cat.name}</h3>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">${count} tools</p>
+          </div>
+        </a>
+      `;
+        })
         .join("")}
     </div>
   `;

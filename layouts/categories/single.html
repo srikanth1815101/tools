@@ -1,15 +1,13 @@
 {{ define "main" }}
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8 space-y-12 animate-fade-in-up">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-8 space-y-6 sm:space-y-8 animate-fade-in-up">
   <!-- Category Hero & Info -->
-  <div id="categoryHeroSection"></div>
+  <div id="categoryHeroSection" class="min-h-[220px]"></div>
 
   <!-- Tools Grid -->
-  <div>
-    <div id="tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
-  </div>
+  <div id="tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"></div>
 
   <!-- Browse Other Categories -->
-  <div id="otherCategoriesSection" class="pt-8"></div>
+  <div id="otherCategoriesSection" class="pt-6 sm:pt-10"></div>
 </div>
 <script>
   window.includeHTML = function() {};
