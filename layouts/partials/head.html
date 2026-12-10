@@ -120,7 +120,7 @@
   }
 </style>
 <!-- Core IndexedDB Storage (DSA architecture) -->
-<script src="{{ "js/db.js" | relURL }}"></script>
+<script src="{{ "js/db.js" | relURL }}?v={{ (os.Stat "static/js/db.js").ModTime.Unix }}"></script>
 <!-- Core App Scripts (Data & State) -->
 <script src="{{ "app.js" | relURL }}"></script>
 <!-- Custom CSS & CSRGO Unified Brand System -->

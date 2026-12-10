@@ -4,252 +4,360 @@ url: "/profile/"
 description: "Your personal command center. Access favourite tools and recently used tools."
 ---
 
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in-up">
+<div class="min-h-screen bg-gray-50 dark:bg-[#0A0E27] font-sans pb-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 md:pt-6 space-y-8 md:space-y-10 animate-fade-in-up">
 
-    <!-- Welcome Header matching DSA -->
-    <div class="mb-12 text-center md:text-left relative">
-      <div class="absolute -top-20 -left-20 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <!-- ═══ 1. PROFILE HERO (same card language as /tools/) ═══ -->
+    <div class="relative bg-white dark:bg-[#141B3D] rounded-2xl p-5 sm:p-6 md:p-8 border border-gray-200/80 dark:border-gray-700/50 shadow-sm overflow-hidden group">
+      <div class="absolute -top-32 -right-32 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-blue-500/15 transition-colors duration-700"></div>
+      <div class="absolute -bottom-32 -left-32 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-purple-500/15 transition-colors duration-700"></div>
 
-      <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-5">
-        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl sm:rounded-3xl bg-gradient-to-tr from-purple-600 to-blue-600 flex items-center justify-center text-white shadow-xl shadow-purple-500/25 shrink-0">
-          <i data-lucide="user" class="w-8 h-8 sm:w-10 sm:h-10"></i>
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <!-- Avatar + greeting -->
+        <div class="flex items-center gap-4 min-w-0">
+          <div id="profile-avatar" class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-2xl bg-gradient-to-br from-purple-500 to-blue-600 text-white flex items-center justify-center text-2xl sm:text-3xl font-black shadow-lg shadow-purple-500/25 select-none">E</div>
+
+          <div class="min-w-0 flex-1">
+            <!-- Display mode -->
+            <div id="name-display" class="flex items-center gap-2 min-w-0">
+              <h1 class="min-w-0 text-xl sm:text-3xl md:text-4xl font-black text-gray-900 dark:text-white tracking-tight leading-tight break-words">
+                Hello, <span id="profile-name" class="bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-blue-600">Explorer</span>
+              </h1>
+              <button type="button" id="edit-name-btn" onclick="startEditName()" title="Edit your name" aria-label="Edit your name"
+                class="shrink-0 w-8 h-8 rounded-lg text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-500/10 flex items-center justify-center transition-colors">
+                <i data-lucide="pencil" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Edit mode -->
+            <form id="name-form" class="hidden items-center gap-2" onsubmit="saveName(event)">
+              <input id="name-input" type="text" maxlength="24" autocomplete="nickname" placeholder="Your name"
+                class="min-w-0 w-full max-w-xs px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#0F1535] text-gray-900 dark:text-white text-base sm:text-lg font-bold focus:outline-none focus:ring-2 focus:ring-purple-500/40 focus:border-purple-400" />
+              <button type="submit" title="Save" aria-label="Save name"
+                class="shrink-0 w-10 h-10 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white flex items-center justify-center shadow-md shadow-purple-500/20 hover:shadow-lg transition-shadow">
+                <i data-lucide="check" class="w-4 h-4"></i>
+              </button>
+              <button type="button" onclick="cancelEditName()" title="Cancel" aria-label="Cancel"
+                class="shrink-0 w-10 h-10 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white flex items-center justify-center transition-colors">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </form>
+
+            <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-1">
+              Your favourites and history, saved privately in this browser.
+            </p>
+          </div>
         </div>
-        <div>
-          <h1 class="text-3xl sm:text-5xl font-black text-gray-900 dark:text-white tracking-tight">
-            Hello, <span id="profile-name" class="bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-blue-600">Explorer</span>! 👋
-          </h1>
-          <p class="text-base sm:text-lg text-gray-600 dark:text-gray-400 font-medium mt-1">
-            Your personal command center for CSRGO Tools.
-          </p>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-2 sm:gap-3 lg:w-[380px] shrink-0">
+          <a href="#favourites" class="rounded-xl bg-amber-50/70 dark:bg-amber-500/10 border border-amber-100 dark:border-amber-500/20 px-3 py-2.5 sm:py-3 hover:-translate-y-0.5 transition-transform">
+            <div class="flex items-center gap-1.5 text-amber-600 dark:text-amber-400">
+              <i data-lucide="star" class="hidden min-[360px]:block w-3.5 h-3.5 shrink-0"></i>
+              <span class="text-[10px] sm:text-[11px] font-bold uppercase sm:tracking-wide truncate"><span class="sm:hidden">Faves</span><span class="hidden sm:inline">Favourites</span></span>
+            </div>
+            <div id="stat-favs" class="text-xl sm:text-2xl font-black text-gray-900 dark:text-white mt-0.5">0</div>
+          </a>
+          <a href="#recent" class="rounded-xl bg-blue-50/70 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20 px-3 py-2.5 sm:py-3 hover:-translate-y-0.5 transition-transform">
+            <div class="flex items-center gap-1.5 text-blue-600 dark:text-blue-400">
+              <i data-lucide="history" class="hidden min-[360px]:block w-3.5 h-3.5 shrink-0"></i>
+              <span class="text-[10px] sm:text-[11px] font-bold uppercase sm:tracking-wide truncate">Recent</span>
+            </div>
+            <div id="stat-recent" class="text-xl sm:text-2xl font-black text-gray-900 dark:text-white mt-0.5">0</div>
+          </a>
+          <a href="/tools/" class="rounded-xl bg-purple-50/70 dark:bg-purple-500/10 border border-purple-100 dark:border-purple-500/20 px-3 py-2.5 sm:py-3 hover:-translate-y-0.5 transition-transform">
+            <div class="flex items-center gap-1.5 text-purple-600 dark:text-purple-400">
+              <i data-lucide="layout-grid" class="hidden min-[360px]:block w-3.5 h-3.5 shrink-0"></i>
+              <span class="text-[10px] sm:text-[11px] font-bold uppercase sm:tracking-wide truncate">Tools</span>
+            </div>
+            <div id="stat-tools" class="text-xl sm:text-2xl font-black text-gray-900 dark:text-white mt-0.5">0</div>
+          </a>
         </div>
       </div>
     </div>
 
-    <!-- Section 1: Favourite Tools -->
-    <section class="mb-14">
-      <div class="flex items-center justify-between mb-6">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 flex items-center justify-center">
-            <i data-lucide="bookmark" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <h2 class="text-2xl font-black text-gray-900 dark:text-white flex items-center gap-2">
-              Favourite Tools
-              <span id="fav-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300">0</span>
-            </h2>
-            <p class="text-sm text-gray-500 dark:text-gray-400">Your pinned utility tools for rapid one-click access</p>
-          </div>
+    <!-- ═══ 2. FAVOURITE TOOLS ═══ -->
+    <section id="favourites" class="scroll-mt-28">
+      <div class="flex items-center justify-between gap-4 mb-4 sm:mb-5">
+        <div class="min-w-0">
+          <h2 class="text-xl sm:text-2xl font-black tracking-tight text-gray-900 dark:text-white">Favourite Tools</h2>
+          <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">Tap the star on any tool to pin it here</p>
         </div>
+        <a href="/tools/" class="group shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-[#141B3D] border border-gray-200 dark:border-gray-700/60 text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-200 shadow-sm hover:border-purple-300 hover:text-purple-600 dark:hover:border-purple-500/50 dark:hover:text-purple-400 transition-colors duration-200">
+          Browse tools
+          <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
+        </a>
       </div>
 
-      <!-- Favourite Tools Grid -->
-      <div id="favourites-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 hidden"></div>
+      <div id="favourites-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 hidden"></div>
 
-      <!-- Empty State for Favourites -->
-      <div id="favourites-empty" class="bg-white dark:bg-gray-800 rounded-3xl p-8 sm:p-12 border border-gray-100 dark:border-gray-700 text-center shadow-lg shadow-purple-500/5">
-        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-purple-100 to-blue-100 dark:from-purple-900/30 dark:to-blue-900/30 text-purple-600 dark:text-purple-400 flex items-center justify-center mx-auto mb-4">
-          <i data-lucide="bookmark" class="w-8 h-8"></i>
+      <div id="favourites-empty" class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left p-6 sm:p-8 rounded-2xl border-2 border-dashed border-gray-200 dark:border-gray-700/60 bg-white/60 dark:bg-[#141B3D]/50">
+        <div class="w-12 h-12 shrink-0 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-white flex items-center justify-center shadow-md shadow-amber-500/30">
+          <i data-lucide="star" class="w-6 h-6"></i>
         </div>
-        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">No Favourite Tools Yet</h3>
-        <p class="text-gray-600 dark:text-gray-400 max-w-md mx-auto mb-6 text-sm sm:text-base">
-          Add your favourite tools to have them right here on your command center for instant access anytime.
-        </p>
-        <a href="{{ "/" | relURL }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white font-bold text-sm shadow-lg shadow-purple-500/25 hover:shadow-xl transition-all">
-          <span>Explore Tools</span>
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        <div class="flex-1 min-w-0">
+          <h3 class="font-bold text-gray-900 dark:text-white">No favourites yet</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">Star the tools you use most and they will show up here for one-click access.</p>
+        </div>
+        <a href="/tools/" class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white text-sm font-semibold shadow-md shadow-purple-500/20 hover:shadow-lg hover:-translate-y-0.5 transition-all">
+          Find tools <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </a>
       </div>
     </section>
 
-    <!-- Section 2: Recently Used Tools -->
-    <section>
-      <div class="flex items-center justify-between mb-6">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center">
-            <i data-lucide="history" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <h2 class="text-2xl font-black text-gray-900 dark:text-white flex items-center gap-2">
-              Recently Used Tools
-              <span id="recent-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">0</span>
-            </h2>
-            <p class="text-sm text-gray-500 dark:text-gray-400">Tools you have visited and calculated with recently</p>
-          </div>
+    <!-- ═══ 3. RECENTLY USED ═══ -->
+    <section id="recent" class="scroll-mt-28">
+      <div class="flex items-center justify-between gap-4 mb-4 sm:mb-5">
+        <div class="min-w-0">
+          <h2 class="text-xl sm:text-2xl font-black tracking-tight text-gray-900 dark:text-white">Recently Used</h2>
+          <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">The last tools you opened, newest first</p>
         </div>
-        <button id="clear-recent-btn" onclick="clearAllRecent()" class="text-xs font-bold text-gray-500 hover:text-red-600 dark:text-gray-400 dark:hover:text-red-400 transition-colors hidden flex items-center gap-1.5 py-1.5 px-3 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-red-300">
-          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Clear History
+        <button type="button" id="clear-recent-btn" onclick="clearAllRecent()"
+          class="hidden shrink-0 items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-[#141B3D] border border-gray-200 dark:border-gray-700/60 text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-200 shadow-sm hover:border-red-300 hover:text-red-600 dark:hover:border-red-500/50 dark:hover:text-red-400 transition-colors duration-200">
+          <i data-lucide="trash-2" class="w-4 h-4"></i>
+          <span id="clear-recent-label">Clear history</span>
         </button>
       </div>
 
-      <!-- Recently Used Grid -->
-      <div id="recent-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 hidden"></div>
+      <div id="recent-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 hidden"></div>
 
-      <!-- Empty State for Recent -->
-      <div id="recent-empty" class="bg-white dark:bg-gray-800 rounded-3xl p-8 sm:p-12 border border-gray-100 dark:border-gray-700 text-center shadow-lg shadow-blue-500/5">
-        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-100 to-cyan-100 dark:from-blue-900/30 dark:to-cyan-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto mb-4">
-          <i data-lucide="history" class="w-8 h-8"></i>
+      <div id="recent-empty" class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left p-6 sm:p-8 rounded-2xl border-2 border-dashed border-gray-200 dark:border-gray-700/60 bg-white/60 dark:bg-[#141B3D]/50">
+        <div class="w-12 h-12 shrink-0 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 text-white flex items-center justify-center shadow-md shadow-blue-500/30">
+          <i data-lucide="history" class="w-6 h-6"></i>
         </div>
-        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">No Recently Used Tools</h3>
-        <p class="text-gray-600 dark:text-gray-400 max-w-md mx-auto mb-6 text-sm sm:text-base">
-          Tools you launch will automatically be saved to your local history for convenient workflow continuity.
-        </p>
-        <a href="{{ "/" | relURL }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-sm shadow-lg shadow-blue-500/25 hover:shadow-xl transition-all">
-          <span>Start Using Tools</span>
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        <div class="flex-1 min-w-0">
+          <h3 class="font-bold text-gray-900 dark:text-white">No history yet</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">Tools you open are remembered here automatically, so you can jump back in.</p>
+        </div>
+        <a href="/tools/" class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-sm font-semibold shadow-md shadow-blue-500/20 hover:shadow-lg hover:-translate-y-0.5 transition-all">
+          Start using tools <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </a>
       </div>
     </section>
 
+    <!-- Privacy note -->
+    <p class="flex items-center justify-center gap-2 text-xs text-gray-500 dark:text-gray-400 text-center">
+      <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+      Everything on this page stays on your device. Nothing is sent to a server.
+    </p>
   </div>
 </div>
 
 <script>
+  const NAME_KEY = 'csrgo-nickname';
+  let profileFavIds = new Set();
+
+  /* ---------- helpers ---------- */
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
   function formatTimeAgo(timestamp) {
     if (!timestamp) return 'Recently';
     const diff = Math.floor((Date.now() - timestamp) / 1000);
     if (diff < 60) return 'Just now';
     if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
     if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
-    return `${Math.floor(diff / 86400)}d ago`;
+    if (diff < 86400 * 30) return `${Math.floor(diff / 86400)}d ago`;
+    return new Date(timestamp).toLocaleDateString();
   }
 
+  // Merge a stored record with the live tool data (name, icon, colour, url may have changed)
+  function resolveTool(record) {
+    const live = (window.tools || []).find(t => t.id === record.id);
+    const tool = live ? { ...record, ...live } : record;
+    const url = tool.url || `tools/${tool.id}/`;
+    const href = url.startsWith('/') ? url : '/' + url;
+    const m = (tool.color || '').match(/bg-([a-z]+)-50/);
+    return { ...tool, href, accent: m ? m[1] : 'purple', stale: !live };
+  }
+
+  // Same card as the /tools/ page; `meta` and `actions` vary per section
+  function toolCard(tool, meta, actions) {
+    const c = tool.accent;
+    return `
+      <div class="group relative flex items-center gap-3.5 p-3.5 bg-white dark:bg-[#141B3D] rounded-xl border border-gray-100 dark:border-gray-700/50 shadow-sm hover:shadow-lg hover:shadow-${c}-500/15 hover:-translate-y-0.5 hover:border-${c}-300 dark:hover:border-${c}-500/50 transition-all duration-300 overflow-hidden">
+        <span class="absolute inset-0 bg-gradient-to-r from-${c}-50/80 to-transparent dark:from-${c}-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></span>
+        <a href="${tool.href}" class="absolute inset-0 z-10 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-${c}-500" aria-label="Open ${escapeHtml(tool.name)}"></a>
+
+        <div class="relative w-11 h-11 shrink-0 rounded-xl bg-gradient-to-br from-${c}-400 to-${c}-600 text-white flex items-center justify-center shadow-md shadow-${c}-500/30 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+          <i data-lucide="${tool.icon || 'wrench'}" class="w-5 h-5"></i>
+        </div>
+
+        <div class="relative min-w-0 flex-1">
+          <h3 class="text-sm sm:text-[15px] font-bold text-gray-900 dark:text-white truncate group-hover:text-${c}-600 dark:group-hover:text-${c}-400 transition-colors">${escapeHtml(tool.name)}</h3>
+          <p class="text-xs text-gray-500 dark:text-gray-400 truncate mt-0.5">${meta}</p>
+        </div>
+
+        <div class="relative z-20 flex items-center gap-0.5 self-start -mt-1 -mr-1">${actions}</div>
+      </div>
+    `;
+  }
+
+  function starButton(id, isFav) {
+    return `
+      <button type="button" onclick="toggleFav(event, '${id}')"
+        class="w-8 h-8 rounded-lg hover:bg-amber-50 dark:hover:bg-amber-500/10 hover:text-amber-500 flex items-center justify-center transition-colors ${isFav ? 'text-amber-500' : 'text-gray-400'}"
+        title="${isFav ? 'Remove from favourites' : 'Add to favourites'}" aria-label="${isFav ? 'Remove from favourites' : 'Add to favourites'}" aria-pressed="${isFav}">
+        <i data-lucide="star" class="w-4 h-4 ${isFav ? 'fill-current' : ''}"></i>
+      </button>`;
+  }
+
+  function refreshIcons() {
+    if (window.lucide) lucide.createIcons();
+  }
+
+  /* ---------- name ---------- */
+  function getName() {
+    return (localStorage.getItem(NAME_KEY) || localStorage.getItem('dsa-nickname') || '').trim() || 'Explorer';
+  }
+
+  function renderName() {
+    const name = getName();
+    document.getElementById('profile-name').textContent = name;
+    document.getElementById('profile-avatar').textContent = name.charAt(0).toUpperCase();
+  }
+
+  function startEditName() {
+    const input = document.getElementById('name-input');
+    input.value = getName() === 'Explorer' && !localStorage.getItem(NAME_KEY) ? '' : getName();
+    document.getElementById('name-display').classList.add('hidden');
+    const form = document.getElementById('name-form');
+    form.classList.remove('hidden');
+    form.classList.add('flex');
+    input.focus();
+    input.select();
+  }
+
+  function cancelEditName() {
+    const form = document.getElementById('name-form');
+    form.classList.add('hidden');
+    form.classList.remove('flex');
+    document.getElementById('name-display').classList.remove('hidden');
+  }
+
+  function saveName(e) {
+    e.preventDefault();
+    const value = document.getElementById('name-input').value.trim().slice(0, 24);
+    if (value) localStorage.setItem(NAME_KEY, value);
+    else localStorage.removeItem(NAME_KEY);
+    renderName();
+    cancelEditName();
+  }
+
+  /* ---------- favourites ---------- */
   async function loadFavourites() {
-    if (!window.toolsDB) return;
-    const favs = await window.toolsDB.getAllFavourites();
     const grid = document.getElementById('favourites-grid');
     const empty = document.getElementById('favourites-empty');
-    const badge = document.getElementById('fav-badge');
+    const favs = window.toolsDB ? await window.toolsDB.getAllFavourites() : [];
+    profileFavIds = new Set(favs.map(f => f.id));
+    document.getElementById('stat-favs').textContent = favs.length;
 
-    if (badge) badge.textContent = favs.length;
-
-    if (!favs || favs.length === 0) {
-      if (grid) grid.classList.add('hidden');
-      if (empty) empty.classList.remove('hidden');
+    if (!favs.length) {
+      grid.classList.add('hidden');
+      empty.classList.remove('hidden');
       return;
     }
-
-    if (empty) empty.classList.add('hidden');
-    if (grid) {
-      grid.classList.remove('hidden');
-      grid.innerHTML = favs.map(tool => {
-        const cleanUrl = tool.url.startsWith('/') ? tool.url : '/' + tool.url;
-        return `
-          <div class="group bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-            <div>
-              <div class="flex items-start justify-between gap-3 mb-3">
-                <div class="w-12 h-12 rounded-xl bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
-                  <i data-lucide="${tool.icon || 'tool'}" class="w-6 h-6"></i>
-                </div>
-                <button onclick="removeFav('${tool.id}')" title="Remove from favourites" class="p-2 rounded-lg text-gray-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
-                  <i data-lucide="bookmark-minus" class="w-4 h-4"></i>
-                </button>
-              </div>
-              <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-1 group-hover:text-blue-600 dark:group-hover:text-fuchsia-400 transition-colors">
-                <a href="${cleanUrl}">${tool.name}</a>
-              </h3>
-              <p class="text-sm text-gray-500 dark:text-gray-400 mb-4 line-clamp-2">${tool.description || ''}</p>
-            </div>
-            <a href="${cleanUrl}" class="w-full py-2.5 px-4 rounded-xl bg-gray-50 dark:bg-gray-700/50 hover:bg-gradient-to-r hover:from-purple-600 hover:to-blue-600 text-gray-700 dark:text-gray-200 hover:text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all">
-              <span>Open Tool</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-            </a>
-          </div>
-        `;
-      }).join('');
-      if (window.lucide) lucide.createIcons();
-    }
+    empty.classList.add('hidden');
+    grid.classList.remove('hidden');
+    grid.innerHTML = favs.map(rec => {
+      const tool = resolveTool(rec);
+      return toolCard(tool, escapeHtml(tool.description), starButton(tool.id, true));
+    }).join('');
+    refreshIcons();
   }
 
+  /* ---------- recent ---------- */
   async function loadRecent() {
-    if (!window.toolsDB) return;
-    const recents = await window.toolsDB.getAllRecent(12);
     const grid = document.getElementById('recent-grid');
     const empty = document.getElementById('recent-empty');
-    const badge = document.getElementById('recent-badge');
     const clearBtn = document.getElementById('clear-recent-btn');
+    const recents = window.toolsDB ? await window.toolsDB.getAllRecent(12) : [];
+    document.getElementById('stat-recent').textContent = recents.length;
 
-    if (badge) badge.textContent = recents.length;
-
-    if (!recents || recents.length === 0) {
-      if (grid) grid.classList.add('hidden');
-      if (empty) empty.classList.remove('hidden');
-      if (clearBtn) clearBtn.classList.add('hidden');
+    if (!recents.length) {
+      grid.classList.add('hidden');
+      empty.classList.remove('hidden');
+      clearBtn.classList.add('hidden');
+      clearBtn.classList.remove('inline-flex');
       return;
     }
-
-    if (empty) empty.classList.add('hidden');
-    if (clearBtn) clearBtn.classList.remove('hidden');
-    if (grid) {
-      grid.classList.remove('hidden');
-      grid.innerHTML = recents.map(tool => {
-        const cleanUrl = tool.url.startsWith('/') ? tool.url : '/' + tool.url;
-        const timeAgo = formatTimeAgo(tool.lastUsed);
-        return `
-          <div class="group bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-            <div>
-              <div class="flex items-start justify-between gap-3 mb-3">
-                <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
-                  <i data-lucide="${tool.icon || 'tool'}" class="w-6 h-6"></i>
-                </div>
-                <span class="text-[11px] font-bold text-gray-400 bg-gray-100 dark:bg-gray-700/60 px-2 py-0.5 rounded-full">${timeAgo}</span>
-              </div>
-              <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-1 group-hover:text-blue-600 dark:group-hover:text-fuchsia-400 transition-colors">
-                <a href="${cleanUrl}">${tool.name}</a>
-              </h3>
-              <p class="text-sm text-gray-500 dark:text-gray-400 mb-4 line-clamp-2">${tool.description || ''}</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <a href="${cleanUrl}" class="flex-1 py-2.5 px-4 rounded-xl bg-gray-50 dark:bg-gray-700/50 hover:bg-gradient-to-r hover:from-blue-600 hover:to-indigo-600 text-gray-700 dark:text-gray-200 hover:text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all">
-                <span>Launch</span>
-                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-              </a>
-              <button onclick="toggleFavFromRecent('${tool.id}')" title="Pin to favourites" class="p-2.5 rounded-xl bg-gray-50 dark:bg-gray-700/50 hover:bg-purple-50 dark:hover:bg-purple-900/30 text-gray-500 hover:text-purple-600 dark:text-gray-400 dark:hover:text-purple-400 transition-colors">
-                <i data-lucide="bookmark-plus" class="w-4 h-4"></i>
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-      if (window.lucide) lucide.createIcons();
-    }
+    empty.classList.add('hidden');
+    clearBtn.classList.remove('hidden');
+    clearBtn.classList.add('inline-flex');
+    grid.classList.remove('hidden');
+    grid.innerHTML = recents.map(rec => {
+      const tool = resolveTool(rec);
+      const meta = `<span class="inline-flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i>${formatTimeAgo(rec.lastUsed)}</span>`;
+      const actions = starButton(tool.id, profileFavIds.has(tool.id)) + `
+        <button type="button" onclick="removeRecentItem(event, '${tool.id}')" title="Remove from history" aria-label="Remove from history"
+          class="w-8 h-8 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 flex items-center justify-center transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>`;
+      return toolCard(tool, meta, actions);
+    }).join('');
+    refreshIcons();
   }
 
-  async function removeFav(id) {
-    if (window.toolsDB) {
-      await window.toolsDB.removeFavourite(id);
-      await loadFavourites();
-    }
-  }
-
-  async function toggleFavFromRecent(id) {
+  /* ---------- actions ---------- */
+  async function toggleFav(e, id) {
+    e.preventDefault();
+    e.stopPropagation();
     if (!window.toolsDB) return;
-    const tool = (window.tools || []).find(t => t.id === id);
-    if (tool) {
+    if (profileFavIds.has(id)) {
+      await window.toolsDB.removeFavourite(id);
+    } else {
+      const tool = (window.tools || []).find(t => t.id === id);
+      if (!tool) return;
       await window.toolsDB.addFavourite(tool);
-      await loadFavourites();
     }
+    await loadFavourites();
+    await loadRecent();
   }
 
+  async function removeRecentItem(e, id) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!window.toolsDB) return;
+    await window.toolsDB.removeRecent(id);
+    await loadRecent();
+  }
+
+  // Two-tap confirm instead of a browser dialog
+  let clearArmed = null;
   async function clearAllRecent() {
-    if (confirm('Are you sure you want to clear your recently used tools history?')) {
-      if (window.toolsDB) {
-        await window.toolsDB.clearRecent();
-        await loadRecent();
-      }
+    const label = document.getElementById('clear-recent-label');
+    if (!clearArmed) {
+      label.textContent = 'Tap again to clear';
+      clearArmed = setTimeout(() => { label.textContent = 'Clear history'; clearArmed = null; }, 3000);
+      return;
     }
-  }
-
-  document.addEventListener('DOMContentLoaded', async () => {
-    // User nickname matching DSA
-    let name = localStorage.getItem('csrgo-nickname') || localStorage.getItem('dsa-nickname') || 'Explorer';
-    const nameEl = document.getElementById('profile-name');
-    if (nameEl) nameEl.textContent = name;
-
+    clearTimeout(clearArmed);
+    clearArmed = null;
+    label.textContent = 'Clear history';
     if (window.toolsDB) {
-      await window.toolsDB.ready;
-      await loadFavourites();
+      await window.toolsDB.clearRecent();
       await loadRecent();
     }
-    if (window.lucide) lucide.createIcons();
+  }
+
+  /* ---------- init ---------- */
+  document.addEventListener('DOMContentLoaded', async () => {
+    renderName();
+    document.getElementById('stat-tools').textContent = (window.tools || []).length;
+    document.getElementById('name-input').addEventListener('keydown', e => {
+      if (e.key === 'Escape') cancelEditName();
+    });
+
+    if (window.toolsDB) {
+      try { await window.toolsDB.ready; } catch (err) {}
+    }
+    await loadFavourites();
+    await loadRecent();
+    refreshIcons();
   });
+
+  // Keep the name in sync with other tabs; refresh lists when restored from the back/forward cache
+  window.addEventListener('storage', e => { if (e.key === NAME_KEY) renderName(); });
+  window.addEventListener('pageshow', e => { if (e.persisted) { loadFavourites().then(loadRecent); } });
 </script>

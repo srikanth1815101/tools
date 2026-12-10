@@ -211,6 +211,23 @@ class ToolsDatabase {
     });
   }
 
+  async removeRecent(id) {
+    await this.ready;
+    if (!this.db) return false;
+    return new Promise((resolve, reject) => {
+      const tx = this.db.transaction([STORE_RECENT], 'readwrite');
+      const store = tx.objectStore(STORE_RECENT);
+      const req = store.delete(id);
+      req.onsuccess = () => resolve(true);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  /* --- US-spelling aliases (used by the /tools/ and category page stars) --- */
+  getFavorites() { return this.getAllFavourites(); }
+  addFavorite(tool) { return this.addFavourite(tool); }
+  removeFavorite(id) { return this.removeFavourite(id); }
+
   async clearRecent() {
     await this.ready;
     if (!this.db) return false;

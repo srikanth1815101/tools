@@ -241,6 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (btn) {
         btn.classList.remove('text-amber-500', 'fill-amber-500');
+        const offStar = btn.querySelector('svg'); if (offStar) offStar.classList.remove('fill-current');
         btn.classList.add('text-gray-400');
       }
     } else {
@@ -251,6 +252,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (btn) {
         btn.classList.remove('text-gray-400');
         btn.classList.add('text-amber-500', 'fill-amber-500');
+        const onStar = btn.querySelector('svg'); if (onStar) onStar.classList.add('fill-current');
       }
     }
   };
