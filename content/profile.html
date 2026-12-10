@@ -7,20 +7,20 @@ description: "Your personal command center. Access favourite tools and recently 
 <div class="min-h-screen bg-gray-50 dark:bg-[#0A0E27] font-sans pb-16">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 md:pt-6 space-y-8 md:space-y-10 animate-fade-in-up">
 
-    <!-- ═══ 1. PROFILE HERO (same card language as /tools/) ═══ -->
-    <div class="relative bg-white dark:bg-[#141B3D] rounded-2xl p-5 sm:p-6 md:p-8 border border-gray-200/80 dark:border-gray-700/50 shadow-sm overflow-hidden group">
-      <div class="absolute -top-32 -right-32 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-blue-500/15 transition-colors duration-700"></div>
-      <div class="absolute -bottom-32 -left-32 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-purple-500/15 transition-colors duration-700"></div>
+    <!-- ═══ 1. PROFILE HEADER (slim) ═══ -->
+    <div class="relative bg-white dark:bg-[#141B3D] rounded-2xl p-4 sm:p-5 border border-gray-200/80 dark:border-gray-700/50 shadow-sm overflow-hidden">
+      <div class="absolute -top-32 -right-32 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-32 -left-32 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
-      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <!-- Avatar + greeting -->
-        <div class="flex items-center gap-4 min-w-0">
-          <div id="profile-avatar" class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-2xl bg-gradient-to-br from-purple-500 to-blue-600 text-white flex items-center justify-center text-2xl sm:text-3xl font-black shadow-lg shadow-purple-500/25 select-none">E</div>
+        <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+          <div id="profile-avatar" class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-xl sm:rounded-2xl bg-gradient-to-br from-purple-500 to-blue-600 text-white flex items-center justify-center text-xl sm:text-2xl font-black shadow-md shadow-purple-500/25 select-none">E</div>
 
           <div class="min-w-0 flex-1">
             <!-- Display mode -->
-            <div id="name-display" class="flex items-center gap-2 min-w-0">
-              <h1 class="min-w-0 text-xl sm:text-3xl md:text-4xl font-black text-gray-900 dark:text-white tracking-tight leading-tight break-words">
+            <div id="name-display" class="flex items-center gap-1.5 min-w-0">
+              <h1 class="min-w-0 text-xl sm:text-2xl md:text-3xl font-black text-gray-900 dark:text-white tracking-tight leading-tight break-words">
                 Hello, <span id="profile-name" class="bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-blue-600">Explorer</span>
               </h1>
               <button type="button" id="edit-name-btn" onclick="startEditName()" title="Edit your name" aria-label="Edit your name"
@@ -32,45 +32,34 @@ description: "Your personal command center. Access favourite tools and recently 
             <!-- Edit mode -->
             <form id="name-form" class="hidden items-center gap-2" onsubmit="saveName(event)">
               <input id="name-input" type="text" maxlength="24" autocomplete="nickname" placeholder="Your name"
-                class="min-w-0 w-full max-w-xs px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#0F1535] text-gray-900 dark:text-white text-base sm:text-lg font-bold focus:outline-none focus:ring-2 focus:ring-purple-500/40 focus:border-purple-400" />
+                class="min-w-0 w-full max-w-xs px-3 py-1.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#0F1535] text-gray-900 dark:text-white text-base font-bold focus:outline-none focus:ring-2 focus:ring-purple-500/40 focus:border-purple-400" />
               <button type="submit" title="Save" aria-label="Save name"
-                class="shrink-0 w-10 h-10 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white flex items-center justify-center shadow-md shadow-purple-500/20 hover:shadow-lg transition-shadow">
+                class="shrink-0 w-9 h-9 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white flex items-center justify-center shadow-md shadow-purple-500/20 hover:shadow-lg transition-shadow">
                 <i data-lucide="check" class="w-4 h-4"></i>
               </button>
               <button type="button" onclick="cancelEditName()" title="Cancel" aria-label="Cancel"
-                class="shrink-0 w-10 h-10 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white flex items-center justify-center transition-colors">
+                class="shrink-0 w-9 h-9 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white flex items-center justify-center transition-colors">
                 <i data-lucide="x" class="w-4 h-4"></i>
               </button>
             </form>
 
-            <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-1">
-              Your favourites and history, saved privately in this browser.
-            </p>
+            <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">Your favourites and history, saved in this browser</p>
           </div>
         </div>
 
-        <!-- Stats -->
-        <div class="grid grid-cols-3 gap-2 sm:gap-3 lg:w-[380px] shrink-0">
-          <a href="#favourites" class="rounded-xl bg-amber-50/70 dark:bg-amber-500/10 border border-amber-100 dark:border-amber-500/20 px-3 py-2.5 sm:py-3 hover:-translate-y-0.5 transition-transform">
-            <div class="flex items-center gap-1.5 text-amber-600 dark:text-amber-400">
-              <i data-lucide="star" class="hidden min-[360px]:block w-3.5 h-3.5 shrink-0"></i>
-              <span class="text-[10px] sm:text-[11px] font-bold uppercase sm:tracking-wide truncate"><span class="sm:hidden">Faves</span><span class="hidden sm:inline">Favourites</span></span>
-            </div>
-            <div id="stat-favs" class="text-xl sm:text-2xl font-black text-gray-900 dark:text-white mt-0.5">0</div>
+        <!-- Stats as compact chips -->
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a href="#favourites" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F8FAFC] dark:bg-[#0F1535] border border-gray-200/80 dark:border-gray-700/50 text-xs sm:text-sm text-gray-600 dark:text-gray-300 hover:border-amber-300 dark:hover:border-amber-500/50 transition-colors">
+            <i data-lucide="star" class="w-3.5 h-3.5 text-amber-500 fill-current shrink-0"></i>
+            <span id="stat-favs" class="font-bold text-gray-900 dark:text-white">0</span> <span id="stat-favs-label">favourites</span>
           </a>
-          <a href="#recent" class="rounded-xl bg-blue-50/70 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20 px-3 py-2.5 sm:py-3 hover:-translate-y-0.5 transition-transform">
-            <div class="flex items-center gap-1.5 text-blue-600 dark:text-blue-400">
-              <i data-lucide="history" class="hidden min-[360px]:block w-3.5 h-3.5 shrink-0"></i>
-              <span class="text-[10px] sm:text-[11px] font-bold uppercase sm:tracking-wide truncate">Recent</span>
-            </div>
-            <div id="stat-recent" class="text-xl sm:text-2xl font-black text-gray-900 dark:text-white mt-0.5">0</div>
+          <a href="#recent" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F8FAFC] dark:bg-[#0F1535] border border-gray-200/80 dark:border-gray-700/50 text-xs sm:text-sm text-gray-600 dark:text-gray-300 hover:border-blue-300 dark:hover:border-blue-500/50 transition-colors">
+            <i data-lucide="history" class="w-3.5 h-3.5 text-blue-500 shrink-0"></i>
+            <span id="stat-recent" class="font-bold text-gray-900 dark:text-white">0</span> recent
           </a>
-          <a href="/tools/" class="rounded-xl bg-purple-50/70 dark:bg-purple-500/10 border border-purple-100 dark:border-purple-500/20 px-3 py-2.5 sm:py-3 hover:-translate-y-0.5 transition-transform">
-            <div class="flex items-center gap-1.5 text-purple-600 dark:text-purple-400">
-              <i data-lucide="layout-grid" class="hidden min-[360px]:block w-3.5 h-3.5 shrink-0"></i>
-              <span class="text-[10px] sm:text-[11px] font-bold uppercase sm:tracking-wide truncate">Tools</span>
-            </div>
-            <div id="stat-tools" class="text-xl sm:text-2xl font-black text-gray-900 dark:text-white mt-0.5">0</div>
+          <a href="/tools/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F8FAFC] dark:bg-[#0F1535] border border-gray-200/80 dark:border-gray-700/50 text-xs sm:text-sm text-gray-600 dark:text-gray-300 hover:border-purple-300 dark:hover:border-purple-500/50 transition-colors">
+            <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-purple-500 shrink-0"></i>
+            <span id="stat-tools" class="font-bold text-gray-900 dark:text-white">0</span> tools
           </a>
         </div>
       </div>
@@ -78,10 +67,10 @@ description: "Your personal command center. Access favourite tools and recently 
 
     <!-- ═══ 2. FAVOURITE TOOLS ═══ -->
     <section id="favourites" class="scroll-mt-28">
-      <div class="flex items-center justify-between gap-4 mb-4 sm:mb-5">
+      <div class="flex items-center justify-between gap-4 mb-4">
         <div class="min-w-0">
-          <h2 class="text-xl sm:text-2xl font-black tracking-tight text-gray-900 dark:text-white">Favourite Tools</h2>
-          <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">Tap the star on any tool to pin it here</p>
+          <h2 class="text-lg sm:text-xl font-black tracking-tight text-gray-900 dark:text-white">Favourite Tools</h2>
+          <p id="fav-subtitle" class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">Tap the star on any tool to pin it here</p>
         </div>
         <a href="/tools/" class="group shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-[#141B3D] border border-gray-200 dark:border-gray-700/60 text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-200 shadow-sm hover:border-purple-300 hover:text-purple-600 dark:hover:border-purple-500/50 dark:hover:text-purple-400 transition-colors duration-200">
           Browse tools
@@ -91,26 +80,19 @@ description: "Your personal command center. Access favourite tools and recently 
 
       <div id="favourites-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 hidden"></div>
 
-      <div id="favourites-empty" class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left p-6 sm:p-8 rounded-2xl border-2 border-dashed border-gray-200 dark:border-gray-700/60 bg-white/60 dark:bg-[#141B3D]/50">
-        <div class="w-12 h-12 shrink-0 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-white flex items-center justify-center shadow-md shadow-amber-500/30">
-          <i data-lucide="star" class="w-6 h-6"></i>
-        </div>
-        <div class="flex-1 min-w-0">
-          <h3 class="font-bold text-gray-900 dark:text-white">No favourites yet</h3>
-          <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">Star the tools you use most and they will show up here for one-click access.</p>
-        </div>
-        <a href="/tools/" class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white text-sm font-semibold shadow-md shadow-purple-500/20 hover:shadow-lg hover:-translate-y-0.5 transition-all">
-          Find tools <i data-lucide="arrow-right" class="w-4 h-4"></i>
-        </a>
+      <!-- Empty: suggest popular tools the user can star right away -->
+      <div id="favourites-empty" class="hidden">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-2.5">Popular picks to get started</p>
+        <div id="suggested-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"></div>
       </div>
     </section>
 
     <!-- ═══ 3. RECENTLY USED ═══ -->
     <section id="recent" class="scroll-mt-28">
-      <div class="flex items-center justify-between gap-4 mb-4 sm:mb-5">
+      <div class="flex items-center justify-between gap-4 mb-4">
         <div class="min-w-0">
-          <h2 class="text-xl sm:text-2xl font-black tracking-tight text-gray-900 dark:text-white">Recently Used</h2>
-          <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">The last tools you opened, newest first</p>
+          <h2 class="text-lg sm:text-xl font-black tracking-tight text-gray-900 dark:text-white">Recently Used</h2>
+          <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">The last tools you opened, newest first</p>
         </div>
         <button type="button" id="clear-recent-btn" onclick="clearAllRecent()"
           class="hidden shrink-0 items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-[#141B3D] border border-gray-200 dark:border-gray-700/60 text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-200 shadow-sm hover:border-red-300 hover:text-red-600 dark:hover:border-red-500/50 dark:hover:text-red-400 transition-colors duration-200">
@@ -121,17 +103,10 @@ description: "Your personal command center. Access favourite tools and recently 
 
       <div id="recent-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 hidden"></div>
 
-      <div id="recent-empty" class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left p-6 sm:p-8 rounded-2xl border-2 border-dashed border-gray-200 dark:border-gray-700/60 bg-white/60 dark:bg-[#141B3D]/50">
-        <div class="w-12 h-12 shrink-0 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 text-white flex items-center justify-center shadow-md shadow-blue-500/30">
-          <i data-lucide="history" class="w-6 h-6"></i>
-        </div>
-        <div class="flex-1 min-w-0">
-          <h3 class="font-bold text-gray-900 dark:text-white">No history yet</h3>
-          <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">Tools you open are remembered here automatically, so you can jump back in.</p>
-        </div>
-        <a href="/tools/" class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-sm font-semibold shadow-md shadow-blue-500/20 hover:shadow-lg hover:-translate-y-0.5 transition-all">
-          Start using tools <i data-lucide="arrow-right" class="w-4 h-4"></i>
-        </a>
+      <!-- Empty: one quiet line -->
+      <div id="recent-empty" class="hidden flex items-center gap-3 px-4 py-3.5 rounded-xl bg-white dark:bg-[#141B3D] border border-gray-100 dark:border-gray-700/50 text-sm text-gray-500 dark:text-gray-400">
+        <i data-lucide="history" class="w-4 h-4 shrink-0 text-blue-500"></i>
+        Nothing here yet. Tools you open will appear here automatically.
       </div>
     </section>
 
@@ -145,6 +120,7 @@ description: "Your personal command center. Access favourite tools and recently 
 
 <script>
   const NAME_KEY = 'csrgo-nickname';
+  const SUGGESTED_IDS = ['json-formatter', 'password-generator', 'image-compressor', 'word-counter', 'percentage-calculator', 'qr-generator'];
   let profileFavIds = new Set();
 
   /* ---------- helpers ---------- */
@@ -252,10 +228,21 @@ description: "Your personal command center. Access favourite tools and recently 
     const favs = window.toolsDB ? await window.toolsDB.getAllFavourites() : [];
     profileFavIds = new Set(favs.map(f => f.id));
     document.getElementById('stat-favs').textContent = favs.length;
+    document.getElementById('stat-favs-label').textContent = favs.length === 1 ? 'favourite' : 'favourites';
 
     if (!favs.length) {
       grid.classList.add('hidden');
       empty.classList.remove('hidden');
+      // Suggest popular tools the user can star straight from here
+      const picks = SUGGESTED_IDS
+        .map(id => (window.tools || []).find(t => t.id === id))
+        .filter(Boolean)
+        .slice(0, 6);
+      document.getElementById('suggested-grid').innerHTML = picks.map(t => {
+        const tool = resolveTool(t);
+        return toolCard(tool, escapeHtml(tool.description), starButton(tool.id, false));
+      }).join('');
+      refreshIcons();
       return;
     }
     empty.classList.add('hidden');
