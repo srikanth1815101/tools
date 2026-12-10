@@ -1,12 +1,13 @@
 /**
  * CSRGO Tools - Category Page Component
  * Renders category hero section, grid of tools in that category, and other categories section.
- * Mobile-first: single column on phones, widening to 2/3 columns.
+ * Hero card and tool cards use exactly the same styles as the /tools/ library page.
  */
 
 let isCategoryPageRendered = false;
+let categoryFavoriteIds = new Set();
 
-// Accent colour per category (Tailwind colour names; CDN JIT picks up the generated classes)
+// Accent colour per category (used by the "Other Categories" cards)
 const CATEGORY_ACCENTS = {
   "image-tools": "emerald",
   "text-tools": "blue",
@@ -34,52 +35,44 @@ function initCategoryPage(categoryId, title, description, icon, color) {
   const pageTitle = title || (cat ? cat.name : categoryId);
   const pageDesc = description || (cat ? cat.description : getCategoryDescription(categoryId));
   const pageIcon = icon || (cat ? cat.icon : "grid");
-  const a = getCategoryAccent(categoryId);
   const toolCount = (window.tools || []).filter(t => t.category === categoryId).length;
 
   document.title = `${pageTitle} - CSRGO Tools`;
 
+  // Hero card: same markup and classes as the /tools/ page header card
   const heroEl = document.getElementById("categoryHeroSection");
   if (heroEl) {
-    heroEl.className = "relative";
+    heroEl.className = "";
     heroEl.innerHTML = `
-      <div class="relative overflow-hidden rounded-3xl border border-${a}-100 dark:border-${a}-500/20 bg-gradient-to-br from-${a}-50 via-white to-white dark:from-${a}-500/10 dark:via-[#141B3D] dark:to-[#141B3D] p-5 sm:p-8 md:p-10 shadow-sm">
-        <div class="absolute -top-16 -right-16 w-48 h-48 sm:w-64 sm:h-64 rounded-full bg-${a}-400/20 blur-3xl pointer-events-none"></div>
+      <div class="relative bg-white dark:bg-[#141B3D] rounded-2xl p-6 md:p-8 border border-gray-200/80 dark:border-gray-700/50 shadow-sm overflow-hidden group">
+        <div class="absolute -top-32 -right-32 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-blue-500/15 transition-colors duration-700"></div>
+        <div class="absolute -bottom-32 -left-32 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-purple-500/15 transition-colors duration-700"></div>
 
-        <!-- Breadcrumb -->
-        <nav class="relative flex items-center gap-1.5 text-xs sm:text-sm text-gray-500 dark:text-gray-400 mb-5 sm:mb-6" aria-label="Breadcrumb">
-          <a href="/" class="hover:text-${a}-600 dark:hover:text-${a}-400 transition-colors">Home</a>
-          <i data-lucide="chevron-right" class="w-3.5 h-3.5 shrink-0"></i>
-          <a href="/tools/" class="hover:text-${a}-600 dark:hover:text-${a}-400 transition-colors">Tools</a>
-          <i data-lucide="chevron-right" class="w-3.5 h-3.5 shrink-0"></i>
-          <span class="font-semibold text-gray-700 dark:text-gray-200 truncate">${pageTitle}</span>
-        </nav>
-
-        <div class="relative flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-          <div class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-2xl bg-gradient-to-br from-${a}-400 to-${a}-600 text-white flex items-center justify-center shadow-lg shadow-${a}-500/30">
-            <i data-lucide="${pageIcon}" class="w-7 h-7 sm:w-8 sm:h-8"></i>
-          </div>
-          <div class="min-w-0">
-            <h1 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-gray-900 dark:text-white leading-tight">
-              ${pageTitle}
-            </h1>
-            <p class="mt-2 text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl">
-              ${pageDesc}
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="max-w-2xl">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-r from-blue-500 to-indigo-600 text-white flex items-center justify-center shadow-lg shadow-blue-500/20">
+                <i data-lucide="${pageIcon}" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h1 class="text-2xl sm:text-3xl md:text-4xl font-black text-gray-900 dark:text-white tracking-tight leading-tight">
+                  ${pageTitle}
+                </h1>
+              </div>
+            </div>
+            <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+              ${pageDesc} <span class="font-bold text-gray-900 dark:text-white">${toolCount}</span> free tools, 100% private and client-side.
             </p>
           </div>
-        </div>
 
-        <!-- Stat chips -->
-        <div class="relative flex flex-wrap gap-2 mt-5 sm:mt-6">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-${a}-500 text-white text-xs sm:text-sm font-bold shadow-sm shadow-${a}-500/30">
-            <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> ${toolCount} tools
-          </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 dark:bg-white/5 border border-gray-200/80 dark:border-gray-700/60 text-gray-700 dark:text-gray-300 text-xs sm:text-sm font-semibold">
-            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-500"></i> 100% client-side
-          </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 dark:bg-white/5 border border-gray-200/80 dark:border-gray-700/60 text-gray-700 dark:text-gray-300 text-xs sm:text-sm font-semibold">
-            <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-500"></i> Instant results
-          </span>
+          <div class="self-start md:self-center shrink-0">
+            <button type="button" onclick="copyCategoryPageUrl()" id="shareCategoryBtn"
+              class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-br from-slate-600 to-slate-800 hover:from-slate-500 hover:to-slate-700 text-white font-semibold text-xs sm:text-sm shadow-md shadow-slate-500/20 hover:shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all duration-300"
+              title="Share this page" aria-label="Share">
+              <i data-lucide="share-2" id="shareCategoryIcon" class="w-4 h-4"></i>
+              <span id="shareCategoryText">Share</span>
+            </button>
+          </div>
         </div>
       </div>
     `;
@@ -89,24 +82,118 @@ function initCategoryPage(categoryId, title, description, icon, color) {
     lucide.createIcons();
   }
 
-  renderTools(categoryId);
+  loadCategoryFavorites().then(() => renderTools(categoryId));
 }
 
+// Share button (same behaviour as the /tools/ page)
+window.copyCategoryPageUrl = function () {
+  const url = window.location.href;
+  const onCopied = () => {
+    const text = document.getElementById("shareCategoryText");
+    const icon = document.getElementById("shareCategoryIcon");
+    const btn = document.getElementById("shareCategoryBtn");
+    if (text) text.textContent = "Copied!";
+    if (icon) icon.setAttribute("data-lucide", "check");
+    if (btn) btn.classList.add("from-emerald-600", "to-teal-700");
+    if (window.lucide) lucide.createIcons();
+    setTimeout(() => {
+      if (text) text.textContent = "Share";
+      const freshIcon = document.getElementById("shareCategoryIcon");
+      if (freshIcon) freshIcon.setAttribute("data-lucide", "share-2");
+      if (btn) btn.classList.remove("from-emerald-600", "to-teal-700");
+      if (window.lucide) lucide.createIcons();
+    }, 2000);
+  };
+  const fallback = () => {
+    const input = document.createElement("input");
+    input.value = url;
+    document.body.appendChild(input);
+    input.select();
+    try { document.execCommand("copy"); onCopied(); } catch (err) {}
+    document.body.removeChild(input);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(onCopied).catch(fallback);
+  } else {
+    fallback();
+  }
+};
+
+async function loadCategoryFavorites() {
+  if (window.toolsDB && typeof window.toolsDB.getFavorites === "function") {
+    try {
+      const favs = await window.toolsDB.getFavorites();
+      categoryFavoriteIds = new Set(favs.map(f => f.id));
+    } catch (e) {
+      console.error("Failed to load favorites", e);
+    }
+  }
+}
+
+// Favourite star (same behaviour as the /tools/ page)
+window.toggleToolFavorite = async function (e, toolId) {
+  e.preventDefault();
+  e.stopPropagation();
+  const tool = (window.tools || []).find(t => t.id === toolId);
+  if (!tool) return;
+  const btn = document.getElementById(`fav-btn-${toolId}`);
+  if (categoryFavoriteIds.has(toolId)) {
+    categoryFavoriteIds.delete(toolId);
+    if (window.toolsDB) { try { await window.toolsDB.removeFavorite(toolId); } catch (err) {} }
+    if (btn) {
+      btn.classList.remove("text-amber-500", "fill-amber-500");
+      btn.classList.add("text-gray-400");
+      btn.title = "Add to favorites";
+      const star = btn.querySelector("svg");
+      if (star) star.classList.remove("fill-current");
+    }
+  } else {
+    categoryFavoriteIds.add(toolId);
+    if (window.toolsDB) { try { await window.toolsDB.addFavorite(tool); } catch (err) {} }
+    if (btn) {
+      btn.classList.remove("text-gray-400");
+      btn.classList.add("text-amber-500", "fill-amber-500");
+      btn.title = "Remove from favorites";
+      const star = btn.querySelector("svg");
+      if (star) star.classList.add("fill-current");
+    }
+  }
+};
+
+// Tool card: same markup and classes as the /tools/ page cards
 function renderCategoryToolCard(tool) {
   const c = getToolAccent(tool);
+  const isFav = categoryFavoriteIds.has(tool.id);
   const href = tool.url.startsWith("/") ? tool.url : "/" + tool.url;
   return `
-    <a href="${href}" class="group relative flex items-center gap-3.5 p-3.5 sm:p-4 bg-white dark:bg-[#141B3D] rounded-2xl border border-gray-100 dark:border-gray-700/50 shadow-sm hover:shadow-lg hover:shadow-${c}-500/15 hover:-translate-y-0.5 hover:border-${c}-300 dark:hover:border-${c}-500/50 active:scale-[0.99] transition-all duration-300 overflow-hidden">
+    <div class="group relative flex items-center gap-3.5 p-3.5 bg-white dark:bg-[#141B3D] rounded-xl border border-gray-100 dark:border-gray-700/50 shadow-sm hover:shadow-lg hover:shadow-${c}-500/15 hover:-translate-y-0.5 hover:border-${c}-300 dark:hover:border-${c}-500/50 transition-all duration-300 overflow-hidden">
       <span class="absolute inset-0 bg-gradient-to-r from-${c}-50/80 to-transparent dark:from-${c}-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></span>
-      <div class="relative w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-xl bg-gradient-to-br from-${c}-400 to-${c}-600 text-white flex items-center justify-center shadow-md shadow-${c}-500/30 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
-        <i data-lucide="${tool.icon || "wrench"}" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+      <a href="${href}" class="absolute inset-0 z-10 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-${c}-500" aria-label="Open ${tool.name}"></a>
+
+      <div class="relative w-11 h-11 shrink-0 rounded-xl bg-gradient-to-br from-${c}-400 to-${c}-600 text-white flex items-center justify-center shadow-md shadow-${c}-500/30 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+        <i data-lucide="${tool.icon || "wrench"}" class="w-5 h-5"></i>
       </div>
+
       <div class="relative min-w-0 flex-1">
-        <h3 class="text-sm sm:text-base font-bold text-gray-900 dark:text-white truncate group-hover:text-${c}-600 dark:group-hover:text-${c}-400 transition-colors">${tool.name}</h3>
-        <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 truncate mt-0.5">${tool.description}</p>
+        <h3 class="text-sm sm:text-[15px] font-bold text-gray-900 dark:text-white truncate group-hover:text-${c}-600 dark:group-hover:text-${c}-400 transition-colors">
+          ${tool.name}
+        </h3>
+        <p class="text-xs text-gray-500 dark:text-gray-400 truncate mt-0.5">
+          ${tool.description}
+        </p>
       </div>
-      <i data-lucide="chevron-right" class="relative w-5 h-5 shrink-0 text-gray-300 dark:text-gray-600 group-hover:text-${c}-500 group-hover:translate-x-0.5 transition-all"></i>
-    </a>
+
+      <button
+        type="button"
+        id="fav-btn-${tool.id}"
+        onclick="toggleToolFavorite(event, '${tool.id}')"
+        class="relative z-20 self-start -mt-1 -mr-1 w-8 h-8 rounded-lg hover:bg-amber-50 dark:hover:bg-amber-500/10 hover:text-amber-500 flex items-center justify-center transition-colors ${isFav ? "text-amber-500 fill-amber-500" : "text-gray-400"}"
+        title="${isFav ? "Remove from favorites" : "Add to favorites"}"
+        aria-label="Favorite"
+      >
+        <i data-lucide="star" class="w-4 h-4 ${isFav ? "fill-current" : ""}"></i>
+      </button>
+    </div>
   `;
 }
 
