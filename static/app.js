@@ -328,10 +328,10 @@ function renderSearchResults(results, query) {
     const safeQuery = escapeSearchHtml(query.trim());
     panel.innerHTML = results.length
       ? `
-        <div class="flex items-center justify-between gap-3 px-1 mb-2">
+        <div class="flex items-center justify-between gap-3 mb-2">
           <span class="text-xs sm:text-sm font-semibold text-gray-500 dark:text-gray-400">${results.length} tool${results.length === 1 ? "" : "s"} for "<span class="text-gray-900 dark:text-white">${safeQuery}</span>"</span>
         </div>
-        <div class="max-h-[50vh] overflow-y-auto overscroll-contain grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 p-1 -m-1">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
           ${results.map(renderHeroResultCard).join("")}
         </div>`
       : `
