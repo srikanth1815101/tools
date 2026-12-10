@@ -277,6 +277,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderToolsList() {
     let filtered = tools.filter(tool => {
+      // Skip malformed entries so one bad record cannot break the grid
+      if (!tool || !tool.id || !tool.name || !tool.url) return false;
       // 1. Category filter
       if (activeCategory !== 'all' && tool.category !== activeCategory) {
         return false;
