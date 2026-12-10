@@ -83,7 +83,8 @@
       </div>
 
       <!-- Quick Action Buttons (Exact DSA Equal-Width & Symmetrical Alignment) -->
-      <div class="flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-4 mb-5 md:mb-6 opacity-0 animate-slide-up w-full max-w-[300px] sm:max-w-none mx-auto"
+      <div
+        class="flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-4 mb-5 md:mb-6 opacity-0 animate-slide-up w-full max-w-[300px] sm:max-w-none mx-auto"
         style="animation-delay: 0.45s; animation-fill-mode: forwards;">
         <a href="{{ "tools/" | relURL }}"
           class="w-full sm:w-52 md:w-56 px-6 py-3 md:py-3.5 bg-gradient-to-r from-blue-600 to-indigo-700 text-white rounded-xl md:rounded-2xl font-bold text-sm md:text-base shadow-xl shadow-blue-500/20 transition-all hover:-translate-y-1 hover:shadow-blue-500/40 hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2.5 group shrink-0">
@@ -98,7 +99,8 @@
       </div>
 
       <!-- Hero Trust / Feature Chips (exact DSA pill styling) -->
-      <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-2 md:mb-4 opacity-0 animate-slide-up max-w-[320px] sm:max-w-none mx-auto"
+      <div
+        class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-2 md:mb-4 opacity-0 animate-slide-up max-w-[320px] sm:max-w-none mx-auto"
         style="animation-delay: 0.55s; animation-fill-mode: forwards;">
         <div
           class="px-3.5 py-1.5 rounded-full bg-blue-50/80 dark:bg-blue-900/20 border border-blue-200/50 dark:border-blue-800/50 flex items-center gap-2 shadow-sm">
@@ -119,7 +121,8 @@
     </div>
 
     <!-- 1-Row Trending Tools Ticker (Bottom of Screen, Matching Hero & Content Width) -->
-    <div id="popularToolsSection" class="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-2 pb-3 sm:pb-5 text-center opacity-0 animate-slide-up"
+    <div id="popularToolsSection"
+      class="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-2 pb-3 sm:pb-5 text-center opacity-0 animate-slide-up"
       style="animation-delay: 0.65s; animation-fill-mode: forwards;">
       <div class="flex items-center justify-center gap-1.5 sm:gap-2 mb-2 sm:mb-2.5">
         <i data-lucide="trending-up" class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400"></i>
@@ -130,8 +133,12 @@
       <div class="relative overflow-hidden w-full mask-fade py-1"
         style="-webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);">
         <!-- Edge Gradient Fade Overlays (Exact Blog Ends) -->
-        <div class="pointer-events-none absolute left-0 top-0 bottom-0 w-8 sm:w-14 bg-gradient-to-r from-gray-50 dark:from-[#0A0E27] to-transparent z-10"></div>
-        <div class="pointer-events-none absolute right-0 top-0 bottom-0 w-8 sm:w-14 bg-gradient-to-l from-gray-50 dark:from-[#0A0E27] to-transparent z-10"></div>
+        <div
+          class="pointer-events-none absolute left-0 top-0 bottom-0 w-8 sm:w-14 bg-gradient-to-r from-gray-50 dark:from-[#0A0E27] to-transparent z-10">
+        </div>
+        <div
+          class="pointer-events-none absolute right-0 top-0 bottom-0 w-8 sm:w-14 bg-gradient-to-l from-gray-50 dark:from-[#0A0E27] to-transparent z-10">
+        </div>
 
         <div id="popularToolsRow1" class="flex w-max animate-marquee whitespace-nowrap gap-2.5 sm:gap-3 py-1"></div>
       </div>
@@ -144,25 +151,21 @@
   <section id="searchResults"></section>
 
   <!-- ═══════════════════════════════════════════════════════════ -->
-  <!-- 4. BROWSE BY CATEGORIES (Category Suites with Live Tools)   -->
+  <!-- 4. BROWSE BY CATEGORIES (Minimal Premium Section Header)    -->
   <!-- ═══════════════════════════════════════════════════════════ -->
-  <div id="categoriesSection" class="scroll-mt-16 sm:scroll-mt-20 pt-16 sm:pt-20 pb-4">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center animate-on-scroll">
-      <div
-        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50/80 dark:bg-blue-900/30 border border-blue-200/50 dark:border-blue-800/40 text-blue-600 dark:text-blue-400 text-xs font-bold uppercase tracking-wider mb-3 shadow-sm">
-        <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Browse by Categories
-      </div>
-      <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 dark:text-white tracking-tight">
+  <div id="categoriesSection" class="scroll-mt-20 pt-10 sm:pt-14 pb-1 sm:pb-2">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 text-center animate-on-scroll">
+      <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight">
         Explore Every Utility by Category
       </h2>
-      <p class="text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-400 mt-3 leading-relaxed">
-        Specialized tool suites designed for developers, creators, and professionals. Instant, secure, and 100% client-side.
+      <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-2 leading-relaxed">
+        Specialized tool suites &bull; Instant, secure, and 100% client-side.
       </p>
     </div>
   </div>
 
   <!-- CATEGORY 1: MEDIA & CONVERTERS (Left Text, Right Visual) -->
-  <section class="py-16 sm:py-20 lg:py-28 overflow-hidden">
+  <section class="pt-6 pb-16 sm:pt-10 sm:pb-20 lg:pt-12 lg:pb-28 overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col lg:flex-row items-center gap-8 sm:gap-10 lg:gap-16">
         <!-- Text Column (First on mobile, Left on desktop) -->
@@ -180,7 +183,8 @@
             </h2>
           </div>
           <p class="text-base sm:text-lg text-gray-600 dark:text-gray-400 mb-6 sm:mb-8 leading-relaxed">
-            Compress, crop, and convert image files between PNG, JPG, WebP, and PDF with zero server upload wait times. Preserve crisp resolution while reducing file size up to 85%.
+            Compress, crop, and convert image files between PNG, JPG, WebP, and PDF with zero server upload wait times.
+            Preserve crisp resolution while reducing file size up to 85%.
           </p>
           <div class="flex flex-wrap gap-2 mb-6 sm:mb-8">
             <div
@@ -228,7 +232,8 @@
 
                 <!-- 2. MIDDLE: Name & Description -->
                 <div class="flex-1 min-w-0 flex flex-col justify-center sm:items-center h-full w-full sm:mb-4">
-                  <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
+                  <h3
+                    class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
                     Image Compress
                   </h3>
                   <p
@@ -242,7 +247,8 @@
                   <a href="/tools/image-compressor/"
                     class="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 hover:bg-gradient-to-r hover:from-emerald-400 hover:to-teal-600 hover:text-white hover:border-transparent hover:shadow-md hover:shadow-emerald-500/25 text-xs font-bold whitespace-nowrap transition-all duration-200 active:scale-95 group/btn">
                     <span>Try Now</span>
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
+                    <i data-lucide="arrow-right"
+                      class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
                   </a>
                 </div>
               </div>
@@ -264,7 +270,8 @@
 
                 <!-- 2. MIDDLE: Name & Description -->
                 <div class="flex-1 min-w-0 flex flex-col justify-center sm:items-center h-full w-full sm:mb-4">
-                  <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
+                  <h3
+                    class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
                     Image Resizer
                   </h3>
                   <p
@@ -278,7 +285,8 @@
                   <a href="/tools/image-resizer/"
                     class="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800/60 hover:bg-gradient-to-r hover:from-blue-500 hover:to-cyan-500 hover:text-white hover:border-transparent hover:shadow-md hover:shadow-blue-500/25 text-xs font-bold whitespace-nowrap transition-all duration-200 active:scale-95 group/btn">
                     <span>Try Now</span>
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
+                    <i data-lucide="arrow-right"
+                      class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
                   </a>
                 </div>
               </div>
@@ -300,7 +308,8 @@
 
                 <!-- 2. MIDDLE: Name & Description -->
                 <div class="flex-1 min-w-0 flex flex-col justify-center sm:items-center h-full w-full sm:mb-4">
-                  <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
+                  <h3
+                    class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
                     WebP to PNG
                   </h3>
                   <p
@@ -314,23 +323,24 @@
                   <a href="/tools/convert-webp-to-png/"
                     class="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 hover:bg-gradient-to-r hover:from-purple-500 hover:to-pink-600 hover:text-white hover:border-transparent hover:shadow-md hover:shadow-purple-500/25 text-xs font-bold whitespace-nowrap transition-all duration-200 active:scale-95 group/btn">
                     <span>Try Now</span>
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
+                    <i data-lucide="arrow-right"
+                      class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
                   </a>
                 </div>
               </div>
             </div>
 
-          <!-- Mobile Explore Button -->
-          <div class="mt-6 lg:hidden">
-            <a href="/categories/image-tools/"
-              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold transition-all shadow-lg hover:shadow-emerald-500/25 hover:-translate-y-0.5 group">
-              <span>Explore All Image Tools</span>
-              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
-            </a>
+            <!-- Mobile Explore Button -->
+            <div class="mt-6 lg:hidden">
+              <a href="/categories/image-tools/"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold transition-all shadow-lg hover:shadow-emerald-500/25 hover:-translate-y-0.5 group">
+                <span>Explore All Image Tools</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+              </a>
+            </div>
           </div>
         </div>
       </div>
-    </div>
   </section>
 
   <!-- CATEGORY 2: TEXT & CONTENT (Right Text, Left Visual) -->
@@ -352,7 +362,8 @@
             </h2>
           </div>
           <p class="text-base sm:text-lg text-gray-600 dark:text-gray-400 mb-6 sm:mb-8 leading-relaxed">
-            Analyze text metrics, clean formatting, and convert case styles instantly. Everything runs client-side with zero latency and full privacy for sensitive documents.
+            Analyze text metrics, clean formatting, and convert case styles instantly. Everything runs client-side with
+            zero latency and full privacy for sensitive documents.
           </p>
           <div class="flex flex-wrap gap-2 mb-6 sm:mb-8">
             <div
@@ -400,7 +411,8 @@
 
                 <!-- 2. MIDDLE: Name & Description -->
                 <div class="flex-1 min-w-0 flex flex-col justify-center sm:items-center h-full w-full sm:mb-4">
-                  <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
+                  <h3
+                    class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
                     Word Counter
                   </h3>
                   <p
@@ -414,7 +426,8 @@
                   <a href="/tools/word-counter/"
                     class="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800/60 hover:bg-gradient-to-r hover:from-blue-500 hover:to-indigo-600 hover:text-white hover:border-transparent hover:shadow-md hover:shadow-blue-500/25 text-xs font-bold whitespace-nowrap transition-all duration-200 active:scale-95 group/btn">
                     <span>Try Now</span>
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
+                    <i data-lucide="arrow-right"
+                      class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
                   </a>
                 </div>
               </div>
@@ -436,7 +449,8 @@
 
                 <!-- 2. MIDDLE: Name & Description -->
                 <div class="flex-1 min-w-0 flex flex-col justify-center sm:items-center h-full w-full sm:mb-4">
-                  <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
+                  <h3
+                    class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
                     Case Converter
                   </h3>
                   <p
@@ -450,7 +464,8 @@
                   <a href="/tools/case-converter/"
                     class="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 hover:bg-gradient-to-r hover:from-amber-400 hover:to-orange-600 hover:text-white hover:border-transparent hover:shadow-md hover:shadow-amber-500/25 text-xs font-bold whitespace-nowrap transition-all duration-200 active:scale-95 group/btn">
                     <span>Try Now</span>
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
+                    <i data-lucide="arrow-right"
+                      class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
                   </a>
                 </div>
               </div>
@@ -472,7 +487,8 @@
 
                 <!-- 2. MIDDLE: Name & Description -->
                 <div class="flex-1 min-w-0 flex flex-col justify-center sm:items-center h-full w-full sm:mb-4">
-                  <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
+                  <h3
+                    class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
                     Whitespace Clean
                   </h3>
                   <p
@@ -486,23 +502,24 @@
                   <a href="/tools/white-space-removal/"
                     class="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 hover:bg-gradient-to-r hover:from-emerald-400 hover:to-teal-600 hover:text-white hover:border-transparent hover:shadow-md hover:shadow-emerald-500/25 text-xs font-bold whitespace-nowrap transition-all duration-200 active:scale-95 group/btn">
                     <span>Try Now</span>
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
+                    <i data-lucide="arrow-right"
+                      class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
                   </a>
                 </div>
               </div>
             </div>
 
-          <!-- Mobile Explore Button -->
-          <div class="mt-6 lg:hidden">
-            <a href="/categories/text-tools/"
-              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold transition-all shadow-lg hover:shadow-orange-500/25 hover:-translate-y-0.5 group">
-              <span>Explore All Text Tools</span>
-              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
-            </a>
+            <!-- Mobile Explore Button -->
+            <div class="mt-6 lg:hidden">
+              <a href="/categories/text-tools/"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold transition-all shadow-lg hover:shadow-orange-500/25 hover:-translate-y-0.5 group">
+                <span>Explore All Text Tools</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+              </a>
+            </div>
           </div>
         </div>
       </div>
-    </div>
   </section>
 
   <!-- CATEGORY 3: MATH & CALCULATORS (Left Text, Right Visual) -->
@@ -524,7 +541,8 @@
             </h2>
           </div>
           <p class="text-base sm:text-lg text-gray-600 dark:text-gray-400 mb-6 sm:mb-8 leading-relaxed">
-            Solve scientific equations, compute percentages, discounts, and tips with precision. Instant calculations computed client-side in microseconds.
+            Solve scientific equations, compute percentages, discounts, and tips with precision. Instant calculations
+            computed client-side in microseconds.
           </p>
           <div class="flex flex-wrap gap-2 mb-6 sm:mb-8">
             <div
@@ -572,7 +590,8 @@
 
                 <!-- 2. MIDDLE: Name & Description -->
                 <div class="flex-1 min-w-0 flex flex-col justify-center sm:items-center h-full w-full sm:mb-4">
-                  <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
+                  <h3
+                    class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
                     Scientific Calc
                   </h3>
                   <p
@@ -586,7 +605,8 @@
                   <a href="/tools/scientific-calculator/"
                     class="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 hover:bg-gradient-to-r hover:from-indigo-500 hover:to-purple-600 hover:text-white hover:border-transparent hover:shadow-md hover:shadow-indigo-500/25 text-xs font-bold whitespace-nowrap transition-all duration-200 active:scale-95 group/btn">
                     <span>Try Now</span>
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
+                    <i data-lucide="arrow-right"
+                      class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
                   </a>
                 </div>
               </div>
@@ -608,7 +628,8 @@
 
                 <!-- 2. MIDDLE: Name & Description -->
                 <div class="flex-1 min-w-0 flex flex-col justify-center sm:items-center h-full w-full sm:mb-4">
-                  <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
+                  <h3
+                    class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
                     Discount Calc
                   </h3>
                   <p
@@ -622,7 +643,8 @@
                   <a href="/tools/discount-calculator/"
                     class="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 hover:bg-gradient-to-r hover:from-rose-500 hover:to-red-600 hover:text-white hover:border-transparent hover:shadow-md hover:shadow-rose-500/25 text-xs font-bold whitespace-nowrap transition-all duration-200 active:scale-95 group/btn">
                     <span>Try Now</span>
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
+                    <i data-lucide="arrow-right"
+                      class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
                   </a>
                 </div>
               </div>
@@ -644,7 +666,8 @@
 
                 <!-- 2. MIDDLE: Name & Description -->
                 <div class="flex-1 min-w-0 flex flex-col justify-center sm:items-center h-full w-full sm:mb-4">
-                  <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
+                  <h3
+                    class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
                     Tip Calculator
                   </h3>
                   <p
@@ -658,23 +681,24 @@
                   <a href="/tools/tip-calculator/"
                     class="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 hover:bg-gradient-to-r hover:from-amber-400 hover:to-orange-600 hover:text-white hover:border-transparent hover:shadow-md hover:shadow-amber-500/25 text-xs font-bold whitespace-nowrap transition-all duration-200 active:scale-95 group/btn">
                     <span>Try Now</span>
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
+                    <i data-lucide="arrow-right"
+                      class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
                   </a>
                 </div>
               </div>
             </div>
 
-          <!-- Mobile Explore Button -->
-          <div class="mt-6 lg:hidden">
-            <a href="/categories/math-calculators/"
-              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-rose-500 to-red-600 text-white font-bold transition-all shadow-lg hover:shadow-rose-500/25 hover:-translate-y-0.5 group">
-              <span>Explore All Math Tools</span>
-              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
-            </a>
+            <!-- Mobile Explore Button -->
+            <div class="mt-6 lg:hidden">
+              <a href="/categories/math-calculators/"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-rose-500 to-red-600 text-white font-bold transition-all shadow-lg hover:shadow-rose-500/25 hover:-translate-y-0.5 group">
+                <span>Explore All Math Tools</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+              </a>
+            </div>
           </div>
         </div>
       </div>
-    </div>
   </section>
 
   <!-- CATEGORY 4: UNIT CONVERTERS (Right Text, Left Visual) -->
@@ -696,7 +720,8 @@
             </h2>
           </div>
           <p class="text-base sm:text-lg text-gray-600 dark:text-gray-400 mb-6 sm:mb-8 leading-relaxed">
-            Convert length, weight, speed, temperature, and data storage units across metric and imperial systems with real-time conversion precision.
+            Convert length, weight, speed, temperature, and data storage units across metric and imperial systems with
+            real-time conversion precision.
           </p>
           <div class="flex flex-wrap gap-2 mb-6 sm:mb-8">
             <div
@@ -744,7 +769,8 @@
 
                 <!-- 2. MIDDLE: Name & Description -->
                 <div class="flex-1 min-w-0 flex flex-col justify-center sm:items-center h-full w-full sm:mb-4">
-                  <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
+                  <h3
+                    class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
                     Length Converter
                   </h3>
                   <p
@@ -758,7 +784,8 @@
                   <a href="/tools/length-converter/"
                     class="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800/60 hover:bg-gradient-to-r hover:from-blue-500 hover:to-indigo-600 hover:text-white hover:border-transparent hover:shadow-md hover:shadow-blue-500/25 text-xs font-bold whitespace-nowrap transition-all duration-200 active:scale-95 group/btn">
                     <span>Try Now</span>
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
+                    <i data-lucide="arrow-right"
+                      class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
                   </a>
                 </div>
               </div>
@@ -780,7 +807,8 @@
 
                 <!-- 2. MIDDLE: Name & Description -->
                 <div class="flex-1 min-w-0 flex flex-col justify-center sm:items-center h-full w-full sm:mb-4">
-                  <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
+                  <h3
+                    class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
                     Weight Converter
                   </h3>
                   <p
@@ -794,7 +822,8 @@
                   <a href="/tools/weight-converter/"
                     class="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 hover:bg-gradient-to-r hover:from-emerald-400 hover:to-teal-600 hover:text-white hover:border-transparent hover:shadow-md hover:shadow-emerald-500/25 text-xs font-bold whitespace-nowrap transition-all duration-200 active:scale-95 group/btn">
                     <span>Try Now</span>
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
+                    <i data-lucide="arrow-right"
+                      class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
                   </a>
                 </div>
               </div>
@@ -816,7 +845,8 @@
 
                 <!-- 2. MIDDLE: Name & Description -->
                 <div class="flex-1 min-w-0 flex flex-col justify-center sm:items-center h-full w-full sm:mb-4">
-                  <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
+                  <h3
+                    class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
                     Temperature
                   </h3>
                   <p
@@ -830,23 +860,24 @@
                   <a href="/tools/temperature-converter/"
                     class="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 hover:bg-gradient-to-r hover:from-rose-500 hover:to-orange-500 hover:text-white hover:border-transparent hover:shadow-md hover:shadow-rose-500/25 text-xs font-bold whitespace-nowrap transition-all duration-200 active:scale-95 group/btn">
                     <span>Try Now</span>
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
+                    <i data-lucide="arrow-right"
+                      class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
                   </a>
                 </div>
               </div>
             </div>
 
-          <!-- Mobile Explore Button -->
-          <div class="mt-6 lg:hidden">
-            <a href="/categories/unit-converters/"
-              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold transition-all shadow-lg hover:shadow-cyan-500/25 hover:-translate-y-0.5 group">
-              <span>Explore All Unit Converters</span>
-              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
-            </a>
+            <!-- Mobile Explore Button -->
+            <div class="mt-6 lg:hidden">
+              <a href="/categories/unit-converters/"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold transition-all shadow-lg hover:shadow-cyan-500/25 hover:-translate-y-0.5 group">
+                <span>Explore All Unit Converters</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+              </a>
+            </div>
           </div>
         </div>
       </div>
-    </div>
   </section>
 
   <!-- CATEGORY 5: DEVELOPER TOOLS (Left Text, Right Visual) -->
@@ -868,7 +899,8 @@
             </h2>
           </div>
           <p class="text-base sm:text-lg text-gray-600 dark:text-gray-400 mb-6 sm:mb-8 leading-relaxed">
-            Format, minify, and inspect data with instant client-side execution. Validate complex JSON payloads, format SQL statements, and minify production code in milliseconds.
+            Format, minify, and inspect data with instant client-side execution. Validate complex JSON payloads, format
+            SQL statements, and minify production code in milliseconds.
           </p>
           <div class="flex flex-wrap gap-2 mb-6 sm:mb-8">
             <div
@@ -916,7 +948,8 @@
 
                 <!-- 2. MIDDLE: Name & Description -->
                 <div class="flex-1 min-w-0 flex flex-col justify-center sm:items-center h-full w-full sm:mb-4">
-                  <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
+                  <h3
+                    class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
                     JSON Formatter
                   </h3>
                   <p
@@ -930,7 +963,8 @@
                   <a href="/tools/json-formatter/"
                     class="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800/60 hover:bg-gradient-to-r hover:from-blue-500 hover:to-indigo-600 hover:text-white hover:border-transparent hover:shadow-md hover:shadow-blue-500/25 text-xs font-bold whitespace-nowrap transition-all duration-200 active:scale-95 group/btn">
                     <span>Try Now</span>
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
+                    <i data-lucide="arrow-right"
+                      class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
                   </a>
                 </div>
               </div>
@@ -952,7 +986,8 @@
 
                 <!-- 2. MIDDLE: Name & Description -->
                 <div class="flex-1 min-w-0 flex flex-col justify-center sm:items-center h-full w-full sm:mb-4">
-                  <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
+                  <h3
+                    class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
                     SQL Formatter
                   </h3>
                   <p
@@ -966,7 +1001,8 @@
                   <a href="/tools/sql-formatter/"
                     class="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 hover:bg-gradient-to-r hover:from-purple-500 hover:to-violet-600 hover:text-white hover:border-transparent hover:shadow-md hover:shadow-purple-500/25 text-xs font-bold whitespace-nowrap transition-all duration-200 active:scale-95 group/btn">
                     <span>Try Now</span>
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
+                    <i data-lucide="arrow-right"
+                      class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
                   </a>
                 </div>
               </div>
@@ -988,7 +1024,8 @@
 
                 <!-- 2. MIDDLE: Name & Description -->
                 <div class="flex-1 min-w-0 flex flex-col justify-center sm:items-center h-full w-full sm:mb-4">
-                  <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
+                  <h3
+                    class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
                     JS Minifier
                   </h3>
                   <p
@@ -1002,23 +1039,24 @@
                   <a href="/tools/javascript-minifier/"
                     class="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 hover:bg-gradient-to-r hover:from-emerald-400 hover:to-teal-600 hover:text-white hover:border-transparent hover:shadow-md hover:shadow-emerald-500/25 text-xs font-bold whitespace-nowrap transition-all duration-200 active:scale-95 group/btn">
                     <span>Try Now</span>
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
+                    <i data-lucide="arrow-right"
+                      class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
                   </a>
                 </div>
               </div>
             </div>
 
-          <!-- Mobile Explore Button -->
-          <div class="mt-6 lg:hidden">
-            <a href="/categories/developer-tools/"
-              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold transition-all shadow-lg hover:shadow-blue-500/25 hover:-translate-y-0.5 group">
-              <span>Explore All Developer Tools</span>
-              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
-            </a>
+            <!-- Mobile Explore Button -->
+            <div class="mt-6 lg:hidden">
+              <a href="/categories/developer-tools/"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold transition-all shadow-lg hover:shadow-blue-500/25 hover:-translate-y-0.5 group">
+                <span>Explore All Developer Tools</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+              </a>
+            </div>
           </div>
         </div>
       </div>
-    </div>
   </section>
 
   <!-- CATEGORY 6: SECURITY & CRYPTO (Right Text, Left Visual) -->
@@ -1040,7 +1078,8 @@
             </h2>
           </div>
           <p class="text-base sm:text-lg text-gray-600 dark:text-gray-400 mb-6 sm:mb-8 leading-relaxed">
-            Generate SHA256 checksums, MD5 hashes, and entropy-optimized secure passwords entirely within your browser runtime. Zero bytes of sensitive data or credentials ever touch an external server.
+            Generate SHA256 checksums, MD5 hashes, and entropy-optimized secure passwords entirely within your browser
+            runtime. Zero bytes of sensitive data or credentials ever touch an external server.
           </p>
           <div class="flex flex-wrap gap-2 mb-6 sm:mb-8">
             <div
@@ -1088,7 +1127,8 @@
 
                 <!-- 2. MIDDLE: Name & Description -->
                 <div class="flex-1 min-w-0 flex flex-col justify-center sm:items-center h-full w-full sm:mb-4">
-                  <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
+                  <h3
+                    class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
                     SHA-256 Engine
                   </h3>
                   <p
@@ -1102,7 +1142,8 @@
                   <a href="/tools/sha256-hash-generator/"
                     class="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-violet-50 dark:bg-violet-950/40 text-violet-700 dark:text-violet-300 border border-violet-200/80 dark:border-violet-800/60 hover:bg-gradient-to-r hover:from-violet-500 hover:to-purple-600 hover:text-white hover:border-transparent hover:shadow-md hover:shadow-violet-500/25 text-xs font-bold whitespace-nowrap transition-all duration-200 active:scale-95 group/btn">
                     <span>Try Now</span>
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
+                    <i data-lucide="arrow-right"
+                      class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
                   </a>
                 </div>
               </div>
@@ -1124,7 +1165,8 @@
 
                 <!-- 2. MIDDLE: Name & Description -->
                 <div class="flex-1 min-w-0 flex flex-col justify-center sm:items-center h-full w-full sm:mb-4">
-                  <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
+                  <h3
+                    class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
                     Password Gen
                   </h3>
                   <p
@@ -1138,7 +1180,8 @@
                   <a href="/tools/password-generator/"
                     class="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 hover:bg-gradient-to-r hover:from-emerald-400 hover:to-green-600 hover:text-white hover:border-transparent hover:shadow-md hover:shadow-emerald-500/25 text-xs font-bold whitespace-nowrap transition-all duration-200 active:scale-95 group/btn">
                     <span>Try Now</span>
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
+                    <i data-lucide="arrow-right"
+                      class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
                   </a>
                 </div>
               </div>
@@ -1160,7 +1203,8 @@
 
                 <!-- 2. MIDDLE: Name & Description -->
                 <div class="flex-1 min-w-0 flex flex-col justify-center sm:items-center h-full w-full sm:mb-4">
-                  <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
+                  <h3
+                    class="font-bold text-gray-900 dark:text-white text-sm sm:text-lg truncate sm:overflow-visible sm:mb-1">
                     MD5 Generator
                   </h3>
                   <p
@@ -1174,26 +1218,218 @@
                   <a href="/tools/md5-hash-generator/"
                     class="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 hover:bg-gradient-to-r hover:from-amber-400 hover:to-rose-600 hover:text-white hover:border-transparent hover:shadow-md hover:shadow-amber-500/25 text-xs font-bold whitespace-nowrap transition-all duration-200 active:scale-95 group/btn">
                     <span>Try Now</span>
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
+                    <i data-lucide="arrow-right"
+                      class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform"></i>
                   </a>
                 </div>
               </div>
             </div>
 
-          <!-- Mobile Explore Button -->
-          <div class="mt-6 lg:hidden">
-            <a href="/categories/security-tools/"
-              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-violet-500 to-purple-600 text-white font-bold transition-all shadow-lg hover:shadow-purple-500/25 hover:-translate-y-0.5 group">
-              <span>Explore All Security Tools</span>
-              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
-            </a>
+            <!-- Mobile Explore Button -->
+            <div class="mt-6 lg:hidden">
+              <a href="/categories/security-tools/"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-violet-500 to-purple-600 text-white font-bold transition-all shadow-lg hover:shadow-purple-500/25 hover:-translate-y-0.5 group">
+                <span>Explore All Security Tools</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+              </a>
+            </div>
           </div>
         </div>
+      </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- 7. FREQUENTLY ASKED QUESTIONS (Premium Smooth Animated FAQ) -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <section id="faqSection" class="py-16 sm:py-20 lg:py-24 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Header -->
+      <div class="max-w-3xl mx-auto text-center animate-on-scroll mb-10 sm:mb-14">
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 dark:text-white tracking-tight">
+          Frequently Asked Questions.
+        </h2>
+        <p class="text-base sm:text-lg text-gray-600 dark:text-gray-400 mt-3 leading-relaxed">
+          Everything you need to know about privacy, performance, and how our client-side utilities work.
+        </p>
+      </div>
+
+      <!-- FAQ Accordion List (Full max-w-7xl content width, all collapsed by default) -->
+      <div class="w-full space-y-3.5 sm:space-y-4 animate-on-scroll" id="faqAccordion">
+
+        <!-- FAQ 1: Privacy -->
+        <div
+          class="faq-item rounded-2xl bg-white dark:bg-[#141B3D] border border-gray-100 dark:border-gray-700/50 shadow-xs hover:shadow-md transition-all duration-300 overflow-hidden">
+          <button type="button"
+            class="faq-trigger w-full flex items-center justify-between p-4 sm:p-5 md:p-6 text-left select-none cursor-pointer focus:outline-none group"
+            aria-expanded="false" aria-controls="faq-ans-1">
+            <span class="flex items-center gap-3.5 sm:gap-4 pr-3">
+              <span
+                class="faq-icon-box w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-200/60 dark:border-emerald-800/40 transition-transform duration-300 group-hover:scale-105">
+                <i data-lucide="shield-check" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+              </span>
+              <span
+                class="text-sm sm:text-base md:text-lg font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                Is my data really safe and private?
+              </span>
+            </span>
+            <span
+              class="faq-chevron-wrap w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gray-50 dark:bg-gray-800/80 border border-gray-200/60 dark:border-gray-700/60 flex items-center justify-center shrink-0 text-gray-400 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-all duration-300">
+              <i data-lucide="chevron-down" class="w-4 h-4 sm:w-4.5 sm:h-4.5 transition-transform duration-300"></i>
+            </span>
+          </button>
+          <div id="faq-ans-1" class="faq-collapse">
+            <div class="faq-collapse-inner">
+              <div
+                class="px-4 pb-4 sm:px-5 sm:pb-5 md:px-6 md:pb-6 text-xs sm:text-sm md:text-base text-gray-600 dark:text-gray-300 leading-relaxed border-t border-gray-100 dark:border-gray-700/40 pt-4">
+                <strong class="text-gray-900 dark:text-white font-semibold">100% yes.</strong> Every utility on CSRGO
+                Tools executes entirely within your browser runtime using standard Web APIs (such as WebCrypto and
+                Canvas). Your images, text payloads, hashes, and passwords <strong
+                  class="text-gray-900 dark:text-white font-semibold">never leave your device</strong> and are never
+                uploaded, logged, or transmitted to any external server.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2: Free & No Accounts -->
+        <div
+          class="faq-item rounded-2xl bg-white dark:bg-[#141B3D] border border-gray-100 dark:border-gray-700/50 shadow-xs hover:shadow-md transition-all duration-300 overflow-hidden">
+          <button type="button"
+            class="faq-trigger w-full flex items-center justify-between p-4 sm:p-5 md:p-6 text-left select-none cursor-pointer focus:outline-none group"
+            aria-expanded="false" aria-controls="faq-ans-2">
+            <span class="flex items-center gap-3.5 sm:gap-4 pr-3">
+              <span
+                class="faq-icon-box w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0 border border-purple-200/60 dark:border-purple-800/40 transition-transform duration-300 group-hover:scale-105">
+                <i data-lucide="user-x" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+              </span>
+              <span
+                class="text-sm sm:text-base md:text-lg font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                Do I need an account or subscription to use the tools?
+              </span>
+            </span>
+            <span
+              class="faq-chevron-wrap w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gray-50 dark:bg-gray-800/80 border border-gray-200/60 dark:border-gray-700/60 flex items-center justify-center shrink-0 text-gray-400 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-all duration-300">
+              <i data-lucide="chevron-down" class="w-4 h-4 sm:w-4.5 sm:h-4.5 transition-transform duration-300"></i>
+            </span>
+          </button>
+          <div id="faq-ans-2" class="faq-collapse">
+            <div class="faq-collapse-inner">
+              <div
+                class="px-4 pb-4 sm:px-5 sm:pb-5 md:px-6 md:pb-6 text-xs sm:text-sm md:text-base text-gray-600 dark:text-gray-300 leading-relaxed border-t border-gray-100 dark:border-gray-700/40 pt-4">
+                <strong class="text-gray-900 dark:text-white font-semibold">No sign-up required.</strong> All tools are
+                completely free to use with zero accounts, zero paywalls, and no daily limits or feature gates. You can
+                open any tool and start working immediately without entering an email or credit card.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3: Offline Capability -->
+        <div
+          class="faq-item rounded-2xl bg-white dark:bg-[#141B3D] border border-gray-100 dark:border-gray-700/50 shadow-xs hover:shadow-md transition-all duration-300 overflow-hidden">
+          <button type="button"
+            class="faq-trigger w-full flex items-center justify-between p-4 sm:p-5 md:p-6 text-left select-none cursor-pointer focus:outline-none group"
+            aria-expanded="false" aria-controls="faq-ans-3">
+            <span class="flex items-center gap-3.5 sm:gap-4 pr-3">
+              <span
+                class="faq-icon-box w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 border border-blue-200/60 dark:border-blue-800/40 transition-transform duration-300 group-hover:scale-105">
+                <i data-lucide="wifi-off" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+              </span>
+              <span
+                class="text-sm sm:text-base md:text-lg font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                Can I use CSRGO Tools without an internet connection?
+              </span>
+            </span>
+            <span
+              class="faq-chevron-wrap w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gray-50 dark:bg-gray-800/80 border border-gray-200/60 dark:border-gray-700/60 flex items-center justify-center shrink-0 text-gray-400 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-all duration-300">
+              <i data-lucide="chevron-down" class="w-4 h-4 sm:w-4.5 sm:h-4.5 transition-transform duration-300"></i>
+            </span>
+          </button>
+          <div id="faq-ans-3" class="faq-collapse">
+            <div class="faq-collapse-inner">
+              <div
+                class="px-4 pb-4 sm:px-5 sm:pb-5 md:px-6 md:pb-6 text-xs sm:text-sm md:text-base text-gray-600 dark:text-gray-300 leading-relaxed border-t border-gray-100 dark:border-gray-700/40 pt-4">
+                <strong class="text-gray-900 dark:text-white font-semibold">Yes, offline-capable.</strong> Because our
+                tools rely purely on client-side JavaScript, once you open a tool in your browser cache, the computation
+                runs locally on your machine even if your internet connection drops.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 4: Processing Speed -->
+        <div
+          class="faq-item rounded-2xl bg-white dark:bg-[#141B3D] border border-gray-100 dark:border-gray-700/50 shadow-xs hover:shadow-md transition-all duration-300 overflow-hidden">
+          <button type="button"
+            class="faq-trigger w-full flex items-center justify-between p-4 sm:p-5 md:p-6 text-left select-none cursor-pointer focus:outline-none group"
+            aria-expanded="false" aria-controls="faq-ans-4">
+            <span class="flex items-center gap-3.5 sm:gap-4 pr-3">
+              <span
+                class="faq-icon-box w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 border border-amber-200/60 dark:border-amber-800/40 transition-transform duration-300 group-hover:scale-105">
+                <i data-lucide="zap" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+              </span>
+              <span
+                class="text-sm sm:text-base md:text-lg font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                How fast are these tools compared to server-based utilities?
+              </span>
+            </span>
+            <span
+              class="faq-chevron-wrap w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gray-50 dark:bg-gray-800/80 border border-gray-200/60 dark:border-gray-700/60 flex items-center justify-center shrink-0 text-gray-400 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-all duration-300">
+              <i data-lucide="chevron-down" class="w-4 h-4 sm:w-4.5 sm:h-4.5 transition-transform duration-300"></i>
+            </span>
+          </button>
+          <div id="faq-ans-4" class="faq-collapse">
+            <div class="faq-collapse-inner">
+              <div
+                class="px-4 pb-4 sm:px-5 sm:pb-5 md:px-6 md:pb-6 text-xs sm:text-sm md:text-base text-gray-600 dark:text-gray-300 leading-relaxed border-t border-gray-100 dark:border-gray-700/40 pt-4">
+                <strong class="text-gray-900 dark:text-white font-semibold">Instant execution.</strong> Traditional web
+                converters upload your files to a cloud server, wait in a processing queue, and send back a download
+                link. CSRGO Tools process everything locally on your device's CPU and memory in milliseconds without
+                server latency.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 5: Local Storage -->
+        <div
+          class="faq-item rounded-2xl bg-white dark:bg-[#141B3D] border border-gray-100 dark:border-gray-700/50 shadow-xs hover:shadow-md transition-all duration-300 overflow-hidden">
+          <button type="button"
+            class="faq-trigger w-full flex items-center justify-between p-4 sm:p-5 md:p-6 text-left select-none cursor-pointer focus:outline-none group"
+            aria-expanded="false" aria-controls="faq-ans-5">
+            <span class="flex items-center gap-3.5 sm:gap-4 pr-3">
+              <span
+                class="faq-icon-box w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0 border border-rose-200/60 dark:border-rose-800/40 transition-transform duration-300 group-hover:scale-105">
+                <i data-lucide="bookmark" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+              </span>
+              <span
+                class="text-sm sm:text-base md:text-lg font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                How are my saved tools and preferences stored?
+              </span>
+            </span>
+            <span
+              class="faq-chevron-wrap w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gray-50 dark:bg-gray-800/80 border border-gray-200/60 dark:border-gray-700/60 flex items-center justify-center shrink-0 text-gray-400 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-all duration-300">
+              <i data-lucide="chevron-down" class="w-4 h-4 sm:w-4.5 sm:h-4.5 transition-transform duration-300"></i>
+            </span>
+          </button>
+          <div id="faq-ans-5" class="faq-collapse">
+            <div class="faq-collapse-inner">
+              <div
+                class="px-4 pb-4 sm:px-5 sm:pb-5 md:px-6 md:pb-6 text-xs sm:text-sm md:text-base text-gray-600 dark:text-gray-300 leading-relaxed border-t border-gray-100 dark:border-gray-700/40 pt-4">
+                <strong class="text-gray-900 dark:text-white font-semibold">Purely local.</strong> Your bookmarked tools
+                and recent settings are saved strictly in your browser's <code
+                  class="text-xs px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-800 font-mono text-gray-800 dark:text-gray-200 font-medium">localStorage</code>.
+                Nothing is synced to remote databases, and you can clear your stored data at any time with one click.
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════════════════════════ -->
   <!-- 8. WHY CSRGO & FINAL CTA (Exact DSA Style Section 9)       -->
   <!-- ═══════════════════════════════════════════════════════════ -->
   <section class="pt-20 pb-16 lg:pt-28 lg:pb-24 relative overflow-hidden">
@@ -1202,48 +1438,92 @@
         Ready to Simplify Your Workflow?
       </h2>
       <p class="text-base sm:text-lg text-gray-600 dark:text-gray-400 mb-8 max-w-2xl mx-auto leading-relaxed">
-        No accounts, no paywalls, no clutter. Just pure productivity right in your browser whenever you need it.
+        Stop wrestling with bloated tools, ads, and login walls. Format, convert, calculate, and secure your data
+        directly in your browser.
       </p>
 
-      <!-- Value chips answering "Why CSRGO Tools" -->
-      <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-10">
+      <!-- Compact feature chips answering "Why CSRGO" -->
+      <div class="flex flex-wrap justify-center gap-3 mb-10">
         <div
           class="px-3.5 py-1.5 rounded-lg bg-emerald-50/50 dark:bg-emerald-900/10 border border-emerald-100/50 dark:border-emerald-800/30 flex items-center gap-1.5 shadow-sm">
           <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-500"></i>
-          <span class="text-xs font-semibold text-gray-700 dark:text-gray-300">100% Client-Side Privacy</span>
+          <span class="text-xs font-medium text-gray-700 dark:text-gray-300">100% Client-Side Privacy</span>
         </div>
         <div
           class="px-3.5 py-1.5 rounded-lg bg-blue-50/50 dark:bg-blue-900/10 border border-blue-100/50 dark:border-blue-800/30 flex items-center gap-1.5 shadow-sm">
           <i data-lucide="zap" class="w-3.5 h-3.5 text-blue-500"></i>
-          <span class="text-xs font-semibold text-gray-700 dark:text-gray-300">Instant Execution</span>
+          <span class="text-xs font-medium text-gray-700 dark:text-gray-300">Instant Execution</span>
         </div>
         <div
           class="px-3.5 py-1.5 rounded-lg bg-purple-50/50 dark:bg-purple-900/10 border border-purple-100/50 dark:border-purple-800/30 flex items-center gap-1.5 shadow-sm">
           <i data-lucide="sparkles" class="w-3.5 h-3.5 text-purple-500"></i>
-          <span class="text-xs font-semibold text-gray-700 dark:text-gray-300">Zero Distractions</span>
-        </div>
-        <div
-          class="px-3.5 py-1.5 rounded-lg bg-pink-50/50 dark:bg-pink-900/10 border border-pink-100/50 dark:border-pink-800/30 flex items-center gap-1.5 shadow-sm">
-          <i data-lucide="infinity" class="w-3.5 h-3.5 text-pink-500"></i>
-          <span class="text-xs font-semibold text-gray-700 dark:text-gray-300">Free Forever</span>
+          <span class="text-xs font-medium text-gray-700 dark:text-gray-300">Zero Distractions</span>
         </div>
       </div>
 
       <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-        <a href="{{ " tools/" | relURL }}"
-          class="inline-flex items-center justify-center gap-2 px-6 sm:px-10 py-3.5 sm:py-4 w-full sm:w-auto max-w-[260px] sm:max-w-none rounded-xl sm:rounded-2xl bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold text-base hover:shadow-lg hover:shadow-blue-500/25 transition-all hover:-translate-y-0.5 group">
-          <i data-lucide="layout-grid" class="w-5 h-5"></i>
+        <a href="{{ "tools/" | relURL }}"
+          class="inline-flex items-center justify-center gap-2 px-6 sm:px-10 py-3.5 sm:py-4 w-full sm:w-auto max-w-[260px] sm:max-w-none rounded-xl sm:rounded-2xl bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold text-base sm:text-lg hover:shadow-lg hover:shadow-blue-500/25 transition-all hover:-translate-y-0.5 group">
+          <i data-lucide="layout-grid" class="w-5 h-5 group-hover:scale-110 transition-transform"></i>
           <span>Explore All 50+ Tools</span>
         </a>
         <a href="/profile/"
-          class="inline-flex items-center justify-center gap-2 px-6 sm:px-10 py-3.5 sm:py-4 w-full sm:w-auto max-w-[260px] sm:max-w-none rounded-xl sm:rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-bold text-base hover:shadow-lg hover:shadow-indigo-500/25 transition-all hover:-translate-y-0.5 group">
-          <i data-lucide="user" class="w-5 h-5"></i>
+          class="inline-flex items-center justify-center gap-2 px-6 sm:px-10 py-3.5 sm:py-4 w-full sm:w-auto max-w-[260px] sm:max-w-none rounded-xl sm:rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-bold text-base sm:text-lg hover:shadow-lg hover:shadow-indigo-500/25 transition-all hover:-translate-y-0.5 group">
+          <i data-lucide="bookmark" class="w-5 h-5 group-hover:scale-110 transition-transform"></i>
           <span>My Saved Tools</span>
         </a>
       </div>
     </div>
   </section>
 </div>
+
+<style>
+  /* Smooth Animated FAQ Accordion (CSS Grid Technique) */
+  .faq-collapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 320ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .faq-collapse-inner {
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 280ms ease, transform 280ms ease;
+  }
+
+  .faq-item.is-open {
+    border-color: rgba(59, 130, 246, 0.45);
+    box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  }
+
+  .dark .faq-item.is-open {
+    border-color: rgba(96, 165, 250, 0.35);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 0 20px rgba(59, 130, 246, 0.1);
+  }
+
+  .faq-item.is-open .faq-collapse {
+    grid-template-rows: 1fr;
+  }
+
+  .faq-item.is-open .faq-collapse-inner {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .faq-item.is-open .faq-chevron-wrap {
+    transform: rotate(180deg);
+    background-color: rgba(59, 130, 246, 0.12);
+    border-color: rgba(59, 130, 246, 0.35);
+    color: #3b82f6;
+  }
+
+  .dark .faq-item.is-open .faq-chevron-wrap {
+    background-color: rgba(59, 130, 246, 0.2);
+    border-color: rgba(96, 165, 250, 0.4);
+    color: #60a5fa;
+  }
+</style>
 
 <script>
   // Speech Recognition Setup
@@ -1304,6 +1584,46 @@
       });
     }
   })();
+
+
+  // Premium Exclusive FAQ Accordion (Smooth CSS Grid Transition)
+  function initFAQ() {
+    const accordion = document.getElementById('faqAccordion');
+    if (!accordion) return;
+
+    const triggers = accordion.querySelectorAll('.faq-trigger');
+
+    triggers.forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item');
+        const isOpen = item.classList.contains('is-open');
+
+        // Close all other items smoothly
+        accordion.querySelectorAll('.faq-item.is-open').forEach(openItem => {
+          if (openItem !== item) {
+            openItem.classList.remove('is-open');
+            const btn = openItem.querySelector('.faq-trigger');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        // Toggle clicked item
+        if (isOpen) {
+          item.classList.remove('is-open');
+          trigger.setAttribute('aria-expanded', 'false');
+        } else {
+          item.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initFAQ);
+  } else {
+    initFAQ();
+  }
 
   // IntersectionObserver for scroll animations (exact DSA pattern)
   document.addEventListener('DOMContentLoaded', () => {

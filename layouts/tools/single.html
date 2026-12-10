@@ -29,6 +29,10 @@
 
   <!-- Interactive Tool Section -->
   <div id="toolInteractiveSection">
+    <script>
+      // Sections are rendered server-side by Hugo; tool scripts still call this legacy client renderer.
+      window.renderToolSections = window.renderToolSections || function () {};
+    </script>
     {{ .Content }}
   </div>
 
