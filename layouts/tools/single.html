@@ -86,12 +86,14 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
       {{ range $idx, $item := .items }}
       {{ $c := index $palette (mod $idx 4) }}
-      <div class="group bg-white dark:bg-[#141B3D] p-4 sm:p-5 rounded-xl border border-gray-100 dark:border-gray-700/50 shadow-sm hover:shadow-lg hover:shadow-{{ $c }}-500/10 hover:-translate-y-0.5 hover:border-{{ $c }}-300 dark:hover:border-{{ $c }}-500/50 transition-all duration-300">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-{{ $c }}-400 to-{{ $c }}-600 text-white flex items-center justify-center shadow-md shadow-{{ $c }}-500/25 mb-3 group-hover:scale-110 transition-transform duration-300">
+      <div class="group flex items-start gap-3 sm:block bg-white dark:bg-[#141B3D] p-3.5 sm:p-5 rounded-xl border border-gray-100 dark:border-gray-700/50 shadow-sm hover:shadow-lg hover:shadow-{{ $c }}-500/10 hover:-translate-y-0.5 hover:border-{{ $c }}-300 dark:hover:border-{{ $c }}-500/50 transition-all duration-300">
+        <div class="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-{{ $c }}-400 to-{{ $c }}-600 text-white flex items-center justify-center shadow-md shadow-{{ $c }}-500/25 sm:mb-3 group-hover:scale-110 transition-transform duration-300">
           <i data-lucide="{{ $item.icon | default (index $defaultIcons (mod $idx 4)) }}" class="w-5 h-5"></i>
         </div>
-        <h3 class="text-sm sm:text-base font-bold text-gray-900 dark:text-white mb-1">{{ $item.title }}</h3>
-        <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{{ $item.desc }}</p>
+        <div class="min-w-0">
+          <h3 class="text-sm sm:text-base font-bold text-gray-900 dark:text-white mb-0.5 sm:mb-1">{{ $item.title }}</h3>
+          <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{{ $item.desc }}</p>
+        </div>
       </div>
       {{ end }}
     </div>
@@ -107,15 +109,18 @@
     {{ $n := len .steps }}
     <ol class="grid grid-cols-1 sm:grid-cols-2 {{ if eq $n 3 }}lg:grid-cols-3{{ else if eq $n 5 }}lg:grid-cols-5{{ else if ge $n 4 }}lg:grid-cols-4{{ end }} gap-3 sm:gap-4">
       {{ range $idx, $step := .steps }}
-      <li class="group relative bg-white dark:bg-[#141B3D] p-4 sm:p-5 rounded-xl border border-gray-100 dark:border-gray-700/50 shadow-sm hover:shadow-lg hover:shadow-{{ $accent }}-500/10 hover:-translate-y-0.5 hover:border-{{ $accent }}-300 dark:hover:border-{{ $accent }}-500/50 transition-all duration-300">
-        <div class="flex items-center justify-between mb-3">
+      <li class="group relative flex items-start gap-3 sm:block bg-white dark:bg-[#141B3D] p-3.5 sm:p-5 rounded-xl border border-gray-100 dark:border-gray-700/50 shadow-sm hover:shadow-lg hover:shadow-{{ $accent }}-500/10 hover:-translate-y-0.5 hover:border-{{ $accent }}-300 dark:hover:border-{{ $accent }}-500/50 transition-all duration-300">
+        <div class="shrink-0 flex items-center justify-between sm:mb-3">
           <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-{{ $accent }}-400 to-{{ $accent }}-600 text-white flex items-center justify-center shadow-md shadow-{{ $accent }}-500/25 group-hover:scale-110 transition-transform duration-300">
             <i data-lucide="{{ $step.icon | default "wand-2" }}" class="w-5 h-5"></i>
           </span>
-          <span class="text-xs font-bold text-gray-400 dark:text-gray-500">Step {{ add $idx 1 }}</span>
+          <span class="hidden sm:inline text-xs font-bold text-gray-400 dark:text-gray-500">Step {{ add $idx 1 }}</span>
         </div>
-        <h3 class="text-sm sm:text-base font-bold text-gray-900 dark:text-white mb-1">{{ $step.title }}</h3>
-        <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{{ $step.desc }}</p>
+        <div class="min-w-0">
+          <span class="sm:hidden block text-[11px] font-bold uppercase tracking-wide text-gray-400 dark:text-gray-500">Step {{ add $idx 1 }}</span>
+          <h3 class="text-sm sm:text-base font-bold text-gray-900 dark:text-white mb-0.5 sm:mb-1">{{ $step.title }}</h3>
+          <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{{ $step.desc }}</p>
+        </div>
       </li>
       {{ end }}
     </ol>
