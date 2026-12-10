@@ -65,15 +65,12 @@
 
   <!-- ═══ ABOUT THIS TOOL ═══ -->
   {{ with .Params.whatIs }}
-  <section id="whatIsSection" class="bg-white dark:bg-[#141B3D] rounded-2xl border border-gray-200/80 dark:border-gray-700/50 p-5 sm:p-6 md:p-8 shadow-sm">
-    <div class="flex items-center gap-3 mb-4">
-      <div class="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-{{ $accent }}-400 to-{{ $accent }}-600 text-white flex items-center justify-center shadow-md shadow-{{ $accent }}-500/25">
-        <i data-lucide="info" class="w-5 h-5"></i>
+  <section id="whatIsSection">
+    <h2 class="text-xl sm:text-2xl font-black tracking-tight text-gray-900 dark:text-white mb-4">{{ .title }}</h2>
+    <div class="bg-white dark:bg-[#141B3D] p-4 sm:p-6 rounded-xl border border-gray-100 dark:border-gray-700/50 shadow-sm">
+      <div class="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed [&_strong]:text-gray-900 dark:[&_strong]:text-white">
+        {{ .content | safeHTML }}
       </div>
-      <h2 class="text-xl sm:text-2xl font-black tracking-tight text-gray-900 dark:text-white">{{ .title }}</h2>
-    </div>
-    <div class="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed [&_strong]:text-gray-900 dark:[&_strong]:text-white">
-      {{ .content | safeHTML }}
     </div>
   </section>
   {{ else }}
@@ -105,22 +102,20 @@
 
   <!-- ═══ HOW TO USE ═══ -->
   {{ with .Params.howToUse }}
-  <section id="howToUseSection" class="bg-white dark:bg-[#141B3D] rounded-2xl border border-gray-200/80 dark:border-gray-700/50 p-5 sm:p-6 md:p-8 shadow-sm">
-    <h2 class="text-xl sm:text-2xl font-black tracking-tight text-gray-900 dark:text-white mb-5">{{ .title }}</h2>
-    <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+  <section id="howToUseSection">
+    <h2 class="text-xl sm:text-2xl font-black tracking-tight text-gray-900 dark:text-white mb-4">{{ .title }}</h2>
+    {{ $n := len .steps }}
+    <ol class="grid grid-cols-1 sm:grid-cols-2 {{ if eq $n 3 }}lg:grid-cols-3{{ else if eq $n 5 }}lg:grid-cols-5{{ else if ge $n 4 }}lg:grid-cols-4{{ end }} gap-3 sm:gap-4">
       {{ range $idx, $step := .steps }}
-      <li class="relative flex sm:flex-col gap-3 sm:gap-0">
-        <div class="flex items-center gap-3 sm:mb-3 shrink-0">
-          <span class="w-9 h-9 rounded-full bg-gradient-to-br from-{{ $accent }}-500 to-{{ $accent }}-700 text-white flex items-center justify-center text-sm font-black shadow-md shadow-{{ $accent }}-500/25">{{ add $idx 1 }}</span>
-          <span class="hidden sm:block flex-1 h-px bg-gradient-to-r from-{{ $accent }}-300/70 to-transparent dark:from-{{ $accent }}-500/40"></span>
+      <li class="group relative bg-white dark:bg-[#141B3D] p-4 sm:p-5 rounded-xl border border-gray-100 dark:border-gray-700/50 shadow-sm hover:shadow-lg hover:shadow-{{ $accent }}-500/10 hover:-translate-y-0.5 hover:border-{{ $accent }}-300 dark:hover:border-{{ $accent }}-500/50 transition-all duration-300">
+        <div class="flex items-center justify-between mb-3">
+          <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-{{ $accent }}-400 to-{{ $accent }}-600 text-white flex items-center justify-center shadow-md shadow-{{ $accent }}-500/25 group-hover:scale-110 transition-transform duration-300">
+            <i data-lucide="{{ $step.icon | default "wand-2" }}" class="w-5 h-5"></i>
+          </span>
+          <span class="text-xs font-bold text-gray-400 dark:text-gray-500">Step {{ add $idx 1 }}</span>
         </div>
-        <div class="min-w-0">
-          <h3 class="text-sm sm:text-base font-bold text-gray-900 dark:text-white flex items-center gap-1.5">
-            <i data-lucide="{{ $step.icon | default "wand-2" }}" class="w-4 h-4 text-{{ $accent }}-500 shrink-0"></i>
-            {{ $step.title }}
-          </h3>
-          <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 leading-relaxed mt-1">{{ $step.desc }}</p>
-        </div>
+        <h3 class="text-sm sm:text-base font-bold text-gray-900 dark:text-white mb-1">{{ $step.title }}</h3>
+        <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{{ $step.desc }}</p>
       </li>
       {{ end }}
     </ol>
@@ -131,15 +126,15 @@
 
   <!-- ═══ FEATURES ═══ -->
   {{ with .Params.features }}
-  <section id="featuresSection" class="bg-white dark:bg-[#141B3D] rounded-2xl border border-gray-200/80 dark:border-gray-700/50 p-5 sm:p-6 md:p-8 shadow-sm">
+  <section id="featuresSection">
     <h2 class="text-xl sm:text-2xl font-black tracking-tight text-gray-900 dark:text-white mb-4">Features</h2>
-    <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3">
+    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
       {{ range . }}
-      <li class="flex items-start gap-3">
-        <span class="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-emerald-500 text-white flex items-center justify-center">
-          <i data-lucide="check" class="w-3 h-3"></i>
+      <li class="flex items-center gap-3 p-3.5 bg-white dark:bg-[#141B3D] rounded-xl border border-gray-100 dark:border-gray-700/50 shadow-sm">
+        <span class="w-8 h-8 shrink-0 rounded-lg bg-gradient-to-br from-emerald-400 to-emerald-600 text-white flex items-center justify-center shadow-md shadow-emerald-500/25">
+          <i data-lucide="check" class="w-4 h-4"></i>
         </span>
-        <span class="text-sm sm:text-[15px] text-gray-700 dark:text-gray-200 leading-relaxed">{{ . }}</span>
+        <span class="text-sm text-gray-700 dark:text-gray-200 leading-snug">{{ . }}</span>
       </li>
       {{ end }}
     </ul>
