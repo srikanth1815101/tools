@@ -232,32 +232,42 @@ function renderOtherCategories(currentCategoryId) {
   if (!otherContainer) return;
 
   otherContainer.innerHTML = `
-    <div class="border-t border-gray-200/80 dark:border-gray-700/50 pt-6 sm:pt-8">
-      <div class="flex items-center justify-between gap-4 mb-4">
-        <h2 class="text-base sm:text-lg font-bold text-gray-900 dark:text-white">Other Categories</h2>
-        <a href="/tools/" class="group shrink-0 inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-gray-500 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors">
-          View all tools <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
-        </a>
-      </div>
+    <div class="flex items-center justify-between gap-4 mb-4">
+      <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">Other Categories</h2>
+      <a href="/tools/" class="group shrink-0 inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-gray-500 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors">
+        View all tools <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
+      </a>
+    </div>
 
-      <!-- Light pill chips: wrap naturally on every screen size -->
-      <div class="flex flex-wrap gap-2 sm:gap-3">
-        ${otherCats
-          .map(cat => {
-            const a = getCategoryAccent(cat.id);
-            const count = (window.tools || []).filter(t => t.category === cat.id).length;
-            return `
-          <a href="/categories/${cat.id}/" class="group inline-flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-white dark:bg-[#141B3D] border border-gray-200/80 dark:border-gray-700/50 shadow-sm hover:shadow-md hover:shadow-${a}-500/15 hover:border-${a}-300 dark:hover:border-${a}-500/50 hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-300">
-            <span class="w-8 h-8 shrink-0 rounded-full bg-gradient-to-br from-${a}-400 to-${a}-600 text-white flex items-center justify-center shadow-sm shadow-${a}-500/30 group-hover:scale-110 transition-transform duration-300">
-              <i data-lucide="${cat.icon}" class="w-4 h-4"></i>
-            </span>
-            <span class="text-sm font-semibold text-gray-800 dark:text-gray-100 group-hover:text-${a}-600 dark:group-hover:text-${a}-400 transition-colors whitespace-nowrap">${cat.name}</span>
-            <span class="text-xs font-medium text-gray-400 dark:text-gray-500">${count}</span>
-          </a>
-        `;
-          })
-          .join("")}
-      </div>
+    <!-- Same card markup and grid as the tool cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+      ${otherCats
+        .map(cat => {
+          const c = getCategoryAccent(cat.id);
+          const count = (window.tools || []).filter(t => t.category === cat.id).length;
+          return `
+        <div class="group relative flex items-center gap-3.5 p-3.5 bg-white dark:bg-[#141B3D] rounded-xl border border-gray-100 dark:border-gray-700/50 shadow-sm hover:shadow-lg hover:shadow-${c}-500/15 hover:-translate-y-0.5 hover:border-${c}-300 dark:hover:border-${c}-500/50 transition-all duration-300 overflow-hidden">
+          <span class="absolute inset-0 bg-gradient-to-r from-${c}-50/80 to-transparent dark:from-${c}-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></span>
+          <a href="/categories/${cat.id}/" class="absolute inset-0 z-10 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-${c}-500" aria-label="Open ${cat.name}"></a>
+
+          <div class="relative w-11 h-11 shrink-0 rounded-xl bg-gradient-to-br from-${c}-400 to-${c}-600 text-white flex items-center justify-center shadow-md shadow-${c}-500/30 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+            <i data-lucide="${cat.icon}" class="w-5 h-5"></i>
+          </div>
+
+          <div class="relative min-w-0 flex-1">
+            <h3 class="text-sm sm:text-[15px] font-bold text-gray-900 dark:text-white truncate group-hover:text-${c}-600 dark:group-hover:text-${c}-400 transition-colors">
+              ${cat.name}
+            </h3>
+            <p class="text-xs text-gray-500 dark:text-gray-400 truncate mt-0.5">
+              ${cat.description}
+            </p>
+          </div>
+
+          <span class="relative shrink-0 self-start text-[11px] font-semibold text-gray-400 dark:text-gray-500 whitespace-nowrap">${count} tools</span>
+        </div>
+      `;
+        })
+        .join("")}
     </div>
   `;
 
