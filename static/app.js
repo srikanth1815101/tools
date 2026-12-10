@@ -276,7 +276,76 @@ function renderToolCard(tool, index) {
   `;
 }
 
+function escapeSearchHtml(str) {
+  return String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+// Compact result row in the same style as the /tools/ cards
+function renderHeroResultCard(tool) {
+  const match = (tool.color || "").match(/bg-([a-z]+)-50/);
+  const c = match ? match[1] : "blue";
+  const href = tool.url.startsWith("/") ? tool.url : "/" + tool.url;
+  return `
+    <a href="${href}" class="group flex items-center gap-3 p-3 bg-white dark:bg-[#141B3D] rounded-xl border border-gray-100 dark:border-gray-700/50 shadow-sm hover:shadow-md hover:border-${c}-300 dark:hover:border-${c}-500/50 transition-all duration-200">
+      <div class="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-${c}-400 to-${c}-600 text-white flex items-center justify-center shadow-md shadow-${c}-500/25">
+        <i data-lucide="${tool.icon || "wrench"}" class="w-5 h-5"></i>
+      </div>
+      <div class="min-w-0 flex-1">
+        <div class="text-sm font-bold text-gray-900 dark:text-white truncate group-hover:text-${c}-600 dark:group-hover:text-${c}-400 transition-colors">${escapeSearchHtml(tool.name)}</div>
+        <div class="text-xs text-gray-500 dark:text-gray-400 truncate mt-0.5">${escapeSearchHtml(tool.description || "")}</div>
+      </div>
+      <i data-lucide="chevron-right" class="w-4 h-4 shrink-0 text-gray-300 dark:text-gray-600 group-hover:text-${c}-500 transition-colors"></i>
+    </a>
+  `;
+}
+
+function setHeroSearchMode(searching) {
+  ["heroQuickActions", "heroChips"].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    // They already faded in on page load; drop the entrance animation so
+    // they reappear instantly (re-showing would restart it from invisible)
+    el.classList.remove("opacity-0", "animate-slide-up");
+    el.style.opacity = "1";
+    el.classList.toggle("hidden", searching);
+  });
+  const panel = document.getElementById("heroSearchResults");
+  if (panel) panel.classList.toggle("hidden", !searching);
+  showPopularTools(!searching);
+}
+
 function renderSearchResults(results, query) {
+  const panel = document.getElementById("heroSearchResults");
+
+  // Home page: show results right under the search bar
+  if (panel) {
+    if (!query.trim()) {
+      panel.innerHTML = "";
+      setHeroSearchMode(false);
+      return;
+    }
+    setHeroSearchMode(true);
+    const safeQuery = escapeSearchHtml(query.trim());
+    panel.innerHTML = results.length
+      ? `
+        <div class="flex items-center justify-between gap-3 px-1 mb-2">
+          <span class="text-xs sm:text-sm font-semibold text-gray-500 dark:text-gray-400">${results.length} tool${results.length === 1 ? "" : "s"} for "<span class="text-gray-900 dark:text-white">${safeQuery}</span>"</span>
+        </div>
+        <div class="max-h-[50vh] overflow-y-auto overscroll-contain grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 p-1 -m-1">
+          ${results.map(renderHeroResultCard).join("")}
+        </div>`
+      : `
+        <div class="bg-white dark:bg-[#141B3D] border border-gray-100 dark:border-gray-700/50 rounded-xl p-5 text-center shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-400 flex items-center justify-center mx-auto mb-2">
+            <i data-lucide="search-x" class="w-5 h-5"></i>
+          </div>
+          <p class="text-sm font-bold text-gray-800 dark:text-gray-100">No tools found for "${safeQuery}"</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Try "json", "image", "hash" or "convert".</p>
+        </div>`;
+    if (window.lucide) lucide.createIcons();
+    return;
+  }
+
   const container = document.getElementById("searchResults");
   if (!container) return;
 
@@ -291,7 +360,7 @@ function renderSearchResults(results, query) {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in">
       <div class="flex items-center justify-between mb-6 pb-3 border-b border-gray-200 dark:border-gray-800">
         <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
-          ${results.length > 0 ? `Search Results for "${query}" <span class="text-sm font-semibold text-blue-600 dark:text-blue-400 ml-2">(${results.length} found)</span>` : `No results found for "${query}"`}
+          ${results.length > 0 ? `Search Results for "${escapeSearchHtml(query)}" <span class="text-sm font-semibold text-blue-600 dark:text-blue-400 ml-2">(${results.length} found)</span>` : `No results found for "${escapeSearchHtml(query)}"`}
         </h2>
       </div>
       ${
@@ -299,17 +368,7 @@ function renderSearchResults(results, query) {
           ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               ${results.map((tool, idx) => renderToolCard(tool, idx)).join("")}
             </div>`
-          : `<div class="bg-white dark:bg-[#141B3D] border border-gray-100 dark:border-gray-700/50 rounded-2xl p-10 text-center shadow-sm">
-              <div class="w-12 h-12 rounded-2xl bg-gray-100 dark:bg-gray-800 text-gray-400 flex items-center justify-center mx-auto mb-3">
-                <i data-lucide="search-x" class="w-6 h-6"></i>
-              </div>
-              <p class="text-gray-700 dark:text-gray-200 font-bold text-base mb-1">
-                No matching tools found
-              </p>
-              <p class="text-gray-500 dark:text-gray-400 text-xs sm:text-sm max-w-md mx-auto">
-                Try searching with different keywords like "json", "image", "hash", or browse categories below.
-              </p>
-            </div>`
+          : ""
       }
     </div>
   `;

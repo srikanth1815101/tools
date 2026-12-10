@@ -82,8 +82,11 @@
         </form>
       </div>
 
+      <!-- Inline search results (replace buttons + chips while typing; filled by app.js) -->
+      <div id="heroSearchResults" class="hidden w-full max-w-2xl mx-auto text-left mb-4" aria-live="polite"></div>
+
       <!-- Quick Action Buttons (Exact DSA Equal-Width & Symmetrical Alignment) -->
-      <div
+      <div id="heroQuickActions"
         class="flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-4 mb-5 md:mb-6 opacity-0 animate-slide-up w-full max-w-[300px] sm:max-w-none mx-auto"
         style="animation-delay: 0.45s; animation-fill-mode: forwards;">
         <a href="{{ "tools/" | relURL }}"
@@ -99,7 +102,7 @@
       </div>
 
       <!-- Hero Trust / Feature Chips (exact DSA pill styling) -->
-      <div
+      <div id="heroChips"
         class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-2 md:mb-4 opacity-0 animate-slide-up max-w-[320px] sm:max-w-none mx-auto"
         style="animation-delay: 0.55s; animation-fill-mode: forwards;">
         <div
