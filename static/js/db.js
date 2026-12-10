@@ -62,7 +62,9 @@ class ToolsDatabase {
           for (const fav of legacyFavs) {
             if (fav && (fav.id || fav.url)) {
               const id = fav.id || fav.url.replace(/^\/?tools\//, '').replace(/\.html$/, '').replace(/\/$/, '');
-              await this.addFavourite({
+              // Write directly: addFavourite() awaits this.ready, which is still
+              // pending while init() runs this migration (that caused a deadlock)
+              await this._putFavourite({
                 id: id,
                 name: fav.name || id,
                 description: fav.description || '',
@@ -79,6 +81,16 @@ class ToolsDatabase {
     } catch (e) {
       console.warn('Migration warning:', e);
     }
+  }
+
+  // Raw write used during init (does not wait for this.ready)
+  _putFavourite(data) {
+    return new Promise((resolve, reject) => {
+      const tx = this.db.transaction([STORE_FAVOURITES], 'readwrite');
+      const req = tx.objectStore(STORE_FAVOURITES).put(data);
+      req.onsuccess = () => resolve(true);
+      req.onerror = () => reject(req.error);
+    });
   }
 
   /* --- Favourite Operations --- */

@@ -465,8 +465,10 @@ document.addEventListener('DOMContentLoaded', () => {
   if (resetEmptyBtn) resetEmptyBtn.addEventListener('click', resetAll);
 
   // Initial Load
+  // Draw the grid right away; add favourite stars once storage answers
+  renderToolsList();
   loadFavorites().then(() => {
-    renderToolsList();
+    if (favoriteToolIds.size) renderToolsList();
   });
 });
 </script>

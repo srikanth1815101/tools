@@ -82,7 +82,11 @@ function initCategoryPage(categoryId, title, description, icon, color) {
     lucide.createIcons();
   }
 
-  loadCategoryFavorites().then(() => renderTools(categoryId));
+  // Draw tools right away; re-draw with stars once favourites load
+  renderTools(categoryId);
+  loadCategoryFavorites().then(() => {
+    if (categoryFavoriteIds.size) renderTools(categoryId);
+  });
 }
 
 // Share button (same behaviour as the /tools/ page)
