@@ -2,74 +2,50 @@
 {{/* Accent colour from the tool's "bg-<colour>-50 ..." param, used across the page */}}
 {{ $accent := "purple" }}
 {{ with .Params.color }}{{ if findRE `^bg-[a-z]+-50` . }}{{ $accent = replaceRE `^bg-([a-z]+)-50.*$` "$1" . }}{{ end }}{{ end }}
-{{ $catNames := dict "image-tools" "Image Tools" "text-tools" "Text Tools" "developer-tools" "Developer Tools" "math-calculators" "Math & Calculators" "unit-converters" "Unit Converters" "security-tools" "Security & Encryption" }}
-{{ $catId := .Params.category | default "" }}
-{{ $catName := index $catNames $catId | default "Tools" }}
 
 <div class="min-h-screen bg-gray-50 dark:bg-[#0A0E27] font-sans pb-16">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 md:pt-6 space-y-6 md:space-y-8 animate-fade-in-up">
 
-  <!-- ═══ HERO (same card language as /tools/) ═══ -->
+  <!-- ═══ HERO (same card as /tools/) ═══ -->
   <div id="heroSection" {{ if .Params.hero }}data-rendered="server"{{ end }}>
     {{ with .Params.hero }}
-    <div class="relative bg-white dark:bg-[#141B3D] rounded-2xl p-5 sm:p-6 md:p-8 border border-gray-200/80 dark:border-gray-700/50 shadow-sm overflow-hidden group">
+    <div class="relative bg-white dark:bg-[#141B3D] rounded-2xl p-6 md:p-8 border border-gray-200/80 dark:border-gray-700/50 shadow-sm overflow-hidden group">
+      <!-- Ambient Background Glows -->
       <div class="absolute -top-32 -right-32 w-80 h-80 bg-{{ $accent }}-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-{{ $accent }}-500/15 transition-colors duration-700"></div>
-      <div class="absolute -bottom-32 -left-32 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-32 -left-32 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-purple-500/15 transition-colors duration-700"></div>
 
-      <div class="relative z-10">
-        <!-- Breadcrumb -->
-        <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400 mb-4 overflow-hidden whitespace-nowrap">
-          <a href="{{ "/" | relURL }}" class="hover:text-{{ $accent }}-600 dark:hover:text-{{ $accent }}-400 transition-colors">Home</a>
-          <i data-lucide="chevron-right" class="w-3.5 h-3.5 shrink-0"></i>
-          <a href="{{ "tools/" | relURL }}" class="hover:text-{{ $accent }}-600 dark:hover:text-{{ $accent }}-400 transition-colors">Tools</a>
-          {{ if $catId }}
-          <i data-lucide="chevron-right" class="w-3.5 h-3.5 shrink-0"></i>
-          <a href="{{ printf "categories/%s/" $catId | relURL }}" class="hover:text-{{ $accent }}-600 dark:hover:text-{{ $accent }}-400 transition-colors truncate">{{ $catName }}</a>
-          {{ end }}
-        </nav>
-
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
-          <div class="flex items-start gap-4 min-w-0">
-            <div class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-2xl bg-gradient-to-br from-{{ $accent }}-400 to-{{ $accent }}-600 text-white flex items-center justify-center shadow-lg shadow-{{ $accent }}-500/25">
-              <i data-lucide="{{ .icon | default $.Params.icon }}" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-12 h-12 shrink-0 rounded-2xl bg-gradient-to-r from-{{ $accent }}-500 to-{{ $accent }}-600 text-white flex items-center justify-center shadow-lg shadow-{{ $accent }}-500/20">
+              <i data-lucide="{{ .icon | default $.Params.icon }}" class="w-6 h-6"></i>
             </div>
-            <div class="min-w-0">
+            <div>
               <h1 class="text-2xl sm:text-3xl md:text-4xl font-black text-gray-900 dark:text-white tracking-tight leading-tight">
                 {{ .title | default $.Title }}
               </h1>
-              <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed mt-1.5 max-w-3xl">
-                {{ .subtitle | default $.Description }}
-              </p>
             </div>
           </div>
-
-          <!-- Actions -->
-          <div class="flex items-center gap-2 shrink-0 md:self-center">
-            <button type="button" id="toolFavBtn" onclick="toggleThisToolFavourite()" aria-pressed="false"
-              class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-[#0F1535] border border-gray-200 dark:border-gray-700/60 text-gray-700 dark:text-gray-200 font-semibold text-xs sm:text-sm shadow-sm hover:border-amber-300 hover:text-amber-600 dark:hover:border-amber-500/50 dark:hover:text-amber-400 active:scale-95 transition-all duration-200"
-              title="Add to favourites">
-              <span id="toolFavIcon" class="inline-flex"><i data-lucide="star" class="w-4 h-4"></i></span>
-              <span id="toolFavText">Favourite</span>
-            </button>
-            <button type="button" id="toolShareBtn" onclick="shareThisTool()"
-              class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-br from-slate-600 to-slate-800 hover:from-slate-500 hover:to-slate-700 text-white font-semibold text-xs sm:text-sm shadow-md shadow-slate-500/20 hover:shadow-lg active:scale-95 transition-all duration-300"
-              title="Copy link to this tool">
-              <span id="toolShareIcon" class="inline-flex"><i data-lucide="share-2" class="w-4 h-4"></i></span>
-              <span id="toolShareText">Share</span>
-            </button>
-          </div>
+          <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+            {{ .subtitle | default $.Description }}
+          </p>
         </div>
 
-        {{ with .features }}
-        <div class="flex flex-wrap gap-2 mt-5">
-          {{ range . }}
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F8FAFC] dark:bg-[#0F1535] border border-gray-200/80 dark:border-gray-700/50 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300">
-            <i data-lucide="{{ .icon }}" class="w-4 h-4 {{ .color }}"></i>
-            {{ .label }}
-          </span>
-          {{ end }}
+        <!-- Favourite + Share -->
+        <div class="self-start md:self-center shrink-0 flex items-center gap-2">
+          <button type="button" id="toolFavBtn" onclick="toggleThisToolFavourite()" aria-pressed="false"
+            class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-[#0F1535] border border-gray-200 dark:border-gray-700/60 text-gray-700 dark:text-gray-200 font-semibold text-xs sm:text-sm shadow-sm hover:border-amber-300 hover:text-amber-600 dark:hover:border-amber-500/50 dark:hover:text-amber-400 hover:-translate-y-0.5 active:scale-95 transition-all duration-300"
+            title="Add to favourites">
+            <span id="toolFavIcon" class="inline-flex"><i data-lucide="star" class="w-4 h-4"></i></span>
+            <span id="toolFavText">Favourite</span>
+          </button>
+          <button type="button" id="toolShareBtn" onclick="shareThisTool()"
+            class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-br from-slate-600 to-slate-800 hover:from-slate-500 hover:to-slate-700 text-white font-semibold text-xs sm:text-sm shadow-md shadow-slate-500/20 hover:shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all duration-300"
+            title="Share this page" aria-label="Share">
+            <span id="toolShareIcon" class="inline-flex"><i data-lucide="share-2" class="w-4 h-4"></i></span>
+            <span id="toolShareText">Share</span>
+          </button>
         </div>
-        {{ end }}
       </div>
     </div>
     {{ end }}
