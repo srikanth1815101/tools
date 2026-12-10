@@ -232,46 +232,32 @@ function renderOtherCategories(currentCategoryId) {
   if (!otherContainer) return;
 
   otherContainer.innerHTML = `
-    <!-- Section header: plain, no card -->
-    <div class="flex items-end justify-between gap-4 mb-4 sm:mb-5">
-      <div>
-        <p class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-purple-600 dark:text-purple-400">Keep exploring</p>
-        <h2 class="text-xl sm:text-2xl font-black tracking-tight text-gray-900 dark:text-white mt-1">Other Categories</h2>
-      </div>
-      <a href="/tools/" class="group shrink-0 inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-gray-600 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 transition-colors">
-        View all tools <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
-      </a>
-    </div>
-
-    <!-- Bold colour tiles -->
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-      ${otherCats
-        .map(cat => {
-          const a = getCategoryAccent(cat.id);
-          const count = (window.tools || []).filter(t => t.category === cat.id).length;
-          return `
-        <a href="/categories/${cat.id}/" class="group relative flex flex-col justify-between min-h-[128px] sm:min-h-[140px] p-4 rounded-2xl bg-gradient-to-br from-${a}-400 to-${a}-600 text-white shadow-md shadow-${a}-500/25 hover:shadow-xl hover:shadow-${a}-500/30 hover:-translate-y-1 active:scale-[0.98] transition-all duration-300 overflow-hidden max-md:[&:last-child:nth-child(odd)]:col-span-2">
-          <!-- Large faded icon in the corner -->
-          <i data-lucide="${cat.icon}" class="absolute -right-4 -bottom-4 w-24 h-24 text-white/15 group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-500 pointer-events-none"></i>
-          <span class="absolute inset-0 bg-gradient-to-t from-black/0 to-white/10 pointer-events-none"></span>
-
-          <div class="relative flex items-center justify-between">
-            <span class="w-9 h-9 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center ring-1 ring-white/30">
-              <i data-lucide="${cat.icon}" class="w-[18px] h-[18px]"></i>
-            </span>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/20 ring-1 ring-white/30">${count} tools</span>
-          </div>
-
-          <div class="relative mt-4">
-            <h3 class="text-sm sm:text-base font-extrabold leading-snug">${cat.name}</h3>
-            <span class="inline-flex items-center gap-1 text-xs font-semibold text-white/80 group-hover:text-white mt-1 transition-colors">
-              Explore <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
-            </span>
-          </div>
+    <div class="border-t border-gray-200/80 dark:border-gray-700/50 pt-6 sm:pt-8">
+      <div class="flex items-center justify-between gap-4 mb-4">
+        <h2 class="text-base sm:text-lg font-bold text-gray-900 dark:text-white">Other Categories</h2>
+        <a href="/tools/" class="group shrink-0 inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-gray-500 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors">
+          View all tools <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
         </a>
-      `;
-        })
-        .join("")}
+      </div>
+
+      <!-- Light pill chips: wrap naturally on every screen size -->
+      <div class="flex flex-wrap gap-2 sm:gap-3">
+        ${otherCats
+          .map(cat => {
+            const a = getCategoryAccent(cat.id);
+            const count = (window.tools || []).filter(t => t.category === cat.id).length;
+            return `
+          <a href="/categories/${cat.id}/" class="group inline-flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-white dark:bg-[#141B3D] border border-gray-200/80 dark:border-gray-700/50 shadow-sm hover:shadow-md hover:shadow-${a}-500/15 hover:border-${a}-300 dark:hover:border-${a}-500/50 hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-300">
+            <span class="w-8 h-8 shrink-0 rounded-full bg-gradient-to-br from-${a}-400 to-${a}-600 text-white flex items-center justify-center shadow-sm shadow-${a}-500/30 group-hover:scale-110 transition-transform duration-300">
+              <i data-lucide="${cat.icon}" class="w-4 h-4"></i>
+            </span>
+            <span class="text-sm font-semibold text-gray-800 dark:text-gray-100 group-hover:text-${a}-600 dark:group-hover:text-${a}-400 transition-colors whitespace-nowrap">${cat.name}</span>
+            <span class="text-xs font-medium text-gray-400 dark:text-gray-500">${count}</span>
+          </a>
+        `;
+          })
+          .join("")}
+      </div>
     </div>
   `;
 
