@@ -12,7 +12,7 @@
 <script>
   window.includeHTML = function() {};
 </script>
-<script src="{{ "components/category-page.js" | relURL }}"></script>
+<script src="{{ "components/category-page.js" | relURL }}?v={{ (os.Stat "static/components/category-page.js").ModTime.Unix }}"></script>
 {{ .Content }}
 <script>
   document.addEventListener('DOMContentLoaded', () => {
