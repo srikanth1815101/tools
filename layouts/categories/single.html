@@ -1,0 +1,24 @@
+{{ define "main" }}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 md:pt-6 pb-4 space-y-6 md:space-y-8 animate-fade-in-up">
+  <!-- Category Hero & Info -->
+  <div id="categoryHeroSection" class="min-h-[150px]"></div>
+
+  <!-- Tools Grid -->
+  <div id="tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"></div>
+
+  <!-- Browse Other Categories -->
+  <div id="otherCategoriesSection" class="pt-6 sm:pt-10"></div>
+</div>
+<script>
+  window.includeHTML = function() {};
+</script>
+<script src="{{ "components/category-page.js" | relURL }}?v={{ (os.Stat "static/components/category-page.js").ModTime.Unix }}"></script>
+{{ .Content }}
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    if (typeof initCategoryPage === 'function') {
+      initCategoryPage('{{ .File.BaseFileName }}');
+    }
+  });
+</script>
+{{ end }}

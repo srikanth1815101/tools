@@ -1,0 +1,447 @@
+/**
+ * CSRGO Brand Design Tokens & Shared Stylesheet
+ * Extracted from CSRGO DSA (https://dsa.csrgo.com)
+ * Reusable across all CSRGO platforms (DSA, Tools, Blog, Services)
+ */
+
+/* ==========================================================================
+   1. DESIGN TOKENS & CSS VARIABLES
+   ========================================================================== */
+:root {
+  /* Brand Triad (Exact logo matches) */
+  --csrgo-orange: #FF6B35;
+  --csrgo-blue: #4A90E2;
+  --csrgo-purple: #9B59B6;
+
+  /* Extended Brand Accents */
+  --csrgo-cyan: #06B6D4;
+  --csrgo-indigo: #4F46E5;
+  --csrgo-emerald: #10B981;
+  --csrgo-amber: #F59E0B;
+  --csrgo-rose: #F43F5E;
+
+  /* Surfaces & Canvases - Light Mode Defaults */
+  --csrgo-bg: #F8F9FA;
+  --csrgo-surface: #FFFFFF;
+  --csrgo-surface-hover: #F3F4F6;
+  --csrgo-border: rgba(229, 231, 235, 0.7);
+  --csrgo-text: #111827;
+  --csrgo-text-muted: #6B7280;
+
+  /* Brand Signature Gradients */
+  --gradient-primary: linear-gradient(135deg, #FF6B35 0%, #4A90E2 50%, #9B59B6 100%);
+  --gradient-secondary: linear-gradient(135deg, #4A90E2 0%, #9B59B6 100%);
+  --gradient-accent: linear-gradient(90deg, #FF6B35 0%, #FF8C5A 50%, #4A90E2 100%);
+  --gradient-warm: linear-gradient(135deg, #FF6B35 0%, #FF7F66 100%);
+  --gradient-cool: linear-gradient(135deg, #4A90E2 0%, #8B5CF6 100%);
+  --gradient-text: linear-gradient(90deg, #9333EA 0%, #2563EB 100%);
+  --gradient-hero: linear-gradient(90deg, #2563EB 0%, #9333EA 50%, #DB2777 100%);
+
+  /* Multi-stop Footer Gradient */
+  --gradient-footer: linear-gradient(to top, #111827 0%, #030712 50%, #172554 100%);
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   2. DARK & LIGHT THEME OVERRIDES
+   ========================================================================== */
+html[data-theme="dark"],
+html.dark {
+  color-scheme: dark;
+  --csrgo-bg: #0A0E27;
+  --csrgo-surface: #141B3D;
+  --csrgo-surface-hover: #1C2552;
+  --csrgo-border: rgba(75, 85, 99, 0.45);
+  --csrgo-text: #F9FAFB;
+  --csrgo-text-muted: #9CA3AF;
+}
+
+html[data-theme="dark"] body,
+html.dark body {
+  background-color: #0A0E27 !important;
+  background-image: none !important;
+  color: #E5E7EB !important;
+}
+
+html[data-theme="light"] body,
+html:not(.dark) body {
+  background-color: #F8F9FA;
+  color: #1F2937;
+}
+
+/* Base Body Styles */
+body {
+  font-family: var(--font-sans);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Dark Mode Surfaces, Containers, and Cards */
+html.dark .bg-white,
+html[data-theme="dark"] .bg-white {
+  background-color: #141B3D !important;
+  color: #F9FAFB !important;
+}
+
+html.dark .bg-gray-50:not([class*="dark:bg-"]),
+html[data-theme="dark"] .bg-gray-50:not([class*="dark:bg-"]),
+html.dark .bg-blue-50:not([class*="dark:bg-"]),
+html[data-theme="dark"] .bg-blue-50:not([class*="dark:bg-"]) {
+  background-color: #0D1333 !important;
+}
+
+html.dark .bg-gray-100,
+html[data-theme="dark"] .bg-gray-100 {
+  background-color: #1A224D !important;
+}
+
+/* Text Colors in Dark Mode */
+html.dark .text-gray-900,
+html[data-theme="dark"] .text-gray-900,
+html.dark .text-gray-800,
+html[data-theme="dark"] .text-gray-800 {
+  color: #F9FAFB !important;
+}
+
+html.dark .text-gray-700,
+html[data-theme="dark"] .text-gray-700 {
+  color: #E5E7EB !important;
+}
+
+html.dark .text-gray-600,
+html[data-theme="dark"] .text-gray-600,
+html.dark .text-gray-500,
+html[data-theme="dark"] .text-gray-500 {
+  color: #9CA3AF !important;
+}
+
+/* Borders in Dark Mode */
+html.dark .border-gray-100,
+html[data-theme="dark"] .border-gray-100,
+html.dark .border-gray-200,
+html[data-theme="dark"] .border-gray-200,
+html.dark .border-gray-300,
+html[data-theme="dark"] .border-gray-300 {
+  border-color: rgba(75, 85, 99, 0.45) !important;
+}
+
+/* Form Controls in Dark Mode */
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not(.bg-transparent):not([class*="bg-transparent"]):not(#searchInput),
+html.dark textarea:not(.bg-transparent):not([class*="bg-transparent"]),
+html.dark select:not(.bg-transparent):not([class*="bg-transparent"]),
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not(.bg-transparent):not([class*="bg-transparent"]):not(#searchInput),
+html[data-theme="dark"] textarea:not(.bg-transparent):not([class*="bg-transparent"]),
+html[data-theme="dark"] select:not(.bg-transparent):not([class*="bg-transparent"]) {
+  background-color: #0D1333 !important;
+  color: #F9FAFB !important;
+  border-color: rgba(75, 85, 99, 0.5) !important;
+}
+
+/* Ensure transparent inputs (hero search bar & transparent inputs) match outer container */
+html.dark input.bg-transparent,
+html.dark input[class*="bg-transparent"],
+html.dark #searchInput,
+html[data-theme="dark"] input.bg-transparent,
+html[data-theme="dark"] input[class*="bg-transparent"],
+html[data-theme="dark"] #searchInput {
+  background-color: transparent !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+html.dark select option,
+html[data-theme="dark"] select option {
+  background-color: #141B3D;
+  color: #F9FAFB;
+}
+
+/* Typography plugin (.prose) in Dark Mode — equivalent of prose-invert */
+html.dark .prose,
+html[data-theme="dark"] .prose {
+  --tw-prose-body: #D1D5DB;
+  --tw-prose-headings: #F9FAFB;
+  --tw-prose-lead: #9CA3AF;
+  --tw-prose-links: #60A5FA;
+  --tw-prose-bold: #F9FAFB;
+  --tw-prose-counters: #9CA3AF;
+  --tw-prose-bullets: #6B7280;
+  --tw-prose-hr: #374151;
+  --tw-prose-quotes: #F3F4F6;
+  --tw-prose-quote-borders: #374151;
+  --tw-prose-captions: #9CA3AF;
+  --tw-prose-code: #F9FAFB;
+  --tw-prose-th-borders: #4B5563;
+  --tw-prose-td-borders: #374151;
+}
+
+/* Shadows in Dark Mode */
+html.dark .shadow-lg,
+html.dark .shadow-xl,
+html.dark .shadow-2xl,
+html[data-theme="dark"] .shadow-lg,
+html[data-theme="dark"] .shadow-xl,
+html[data-theme="dark"] .shadow-2xl {
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5) !important;
+}
+
+pre, code, .font-mono {
+  font-family: var(--font-mono);
+  -moz-tab-size: 4;
+  -o-tab-size: 4;
+  tab-size: 4;
+}
+
+/* ==========================================================================
+   3. CUSTOM SCROLLBAR (Matches DSA Code Theme)
+   ========================================================================== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-track,
+html.dark ::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-thumb,
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover,
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* ==========================================================================
+   4. BRAND UTILITIES & GRADIENT TEXT
+   ========================================================================== */
+.gradient-text-primary {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-brand {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-hero {
+  background: var(--gradient-hero);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientX 12s ease infinite;
+}
+
+/* Page/section title gradient (used by tool & category heroes) */
+.gradient-logo-text {
+  background-image: linear-gradient(90deg, var(--csrgo-purple) 10%, var(--csrgo-blue) 90%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* Lift-on-hover for tool interface and content cards */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+html[data-theme="dark"] .card-hover:hover,
+html.dark .card-hover:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.45), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+}
+
+.glass-island {
+  background-color: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(229, 231, 235, 0.6);
+  box-shadow: 0 10px 25px -5px rgba(155, 89, 182, 0.10);
+}
+
+html[data-theme="dark"] .glass-island,
+html.dark .glass-island {
+  background-color: rgba(31, 41, 55, 0.90);
+  border: 1px solid rgba(75, 85, 99, 0.5);
+  box-shadow: 0 10px 25px -5px rgba(155, 89, 182, 0.15);
+}
+
+/* ==========================================================================
+   5. INTERACTIVE CARDS & TRIPLE GLOW
+   ========================================================================== */
+.csrgo-card {
+  background-color: var(--csrgo-surface);
+  border: 1px solid var(--csrgo-border);
+  border-radius: 1.5rem;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.csrgo-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 
+    0 12px 24px rgba(255, 107, 53, 0.20),
+    0 8px 16px rgba(74, 144, 226, 0.15),
+    0 4px 8px rgba(155, 89, 182, 0.10);
+}
+
+html[data-theme="dark"] .csrgo-card:hover,
+html.dark .csrgo-card:hover {
+  box-shadow: 
+    0 12px 24px rgba(255, 107, 53, 0.30),
+    0 8px 16px rgba(74, 144, 226, 0.20),
+    0 4px 8px rgba(155, 89, 182, 0.20);
+}
+
+/* ==========================================================================
+   6. BUTTONS & ACTIONS
+   ========================================================================== */
+.csrgo-btn-primary {
+  background: var(--gradient-primary);
+  color: #FFFFFF;
+  padding: 0.75rem 1.75rem;
+  border-radius: 1rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 16px rgba(255, 107, 53, 0.25);
+  text-decoration: none;
+}
+
+.csrgo-btn-primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 24px rgba(255, 107, 53, 0.35);
+}
+
+.csrgo-btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.csrgo-btn-cool {
+  background: var(--gradient-cool);
+  color: #FFFFFF;
+  padding: 0.75rem 1.75rem;
+  border-radius: 1rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 16px rgba(74, 144, 226, 0.25);
+  text-decoration: none;
+}
+
+.csrgo-btn-cool:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 24px rgba(74, 144, 226, 0.35);
+}
+
+/* ==========================================================================
+   7. KEYFRAME ANIMATIONS
+   ========================================================================== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes gradientX {
+  0%, 100% {
+    background-size: 200% 200%;
+    background-position: left center;
+  }
+  50% {
+    background-size: 200% 200%;
+    background-position: right center;
+  }
+}
+
+@keyframes blob {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}

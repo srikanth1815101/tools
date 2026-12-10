@@ -1,0 +1,41 @@
+{{- /*
+  Sitemap with per-page-type priority and change frequency.
+    1.0  daily    Home
+    0.9  daily    Tools library (/tools/)
+    0.8  weekly   Individual tools and category pages
+    0.7  weekly   All categories (/categories/)
+    0.5  monthly  About, Contact
+    0.3  yearly   Legal pages
+  Left out: /profile/ (personal, stored in the visitor's browser) and the
+  automatic /tags/ and /legal/ list pages, which have no content of their own.
+*/ -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{{- range .Data.Pages }}
+  {{- $path := .RelPermalink }}
+  {{- $skip := or (eq $path "/profile/") (eq $path "/tags/") (eq $path "/legal/") (hasPrefix $path "/tags/") }}
+  {{- if and (not $skip) (not .Params.private) }}
+    {{- $priority := "0.5" }}
+    {{- $freq := "monthly" }}
+    {{- if .IsHome }}
+      {{- $priority = "1.0" }}{{ $freq = "daily" }}
+    {{- else if eq $path "/tools/" }}
+      {{- $priority = "0.9" }}{{ $freq = "daily" }}
+    {{- else if eq $path "/categories/" }}
+      {{- $priority = "0.7" }}{{ $freq = "weekly" }}
+    {{- else if or (hasPrefix $path "/tools/") (hasPrefix $path "/categories/") }}
+      {{- $priority = "0.8" }}{{ $freq = "weekly" }}
+    {{- else if hasPrefix $path "/legal/" }}
+      {{- $priority = "0.3" }}{{ $freq = "yearly" }}
+    {{- end }}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    {{- if not .Lastmod.IsZero }}
+    <lastmod>{{ .Lastmod.Format "2006-01-02" }}</lastmod>
+    {{- end }}
+    <changefreq>{{ $freq }}</changefreq>
+    <priority>{{ $priority }}</priority>
+  </url>
+  {{- end }}
+{{- end }}
+</urlset>

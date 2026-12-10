@@ -1,0 +1,290 @@
+{{ define "main" }}
+{{/* Accent colour from the tool's "bg-<colour>-50 ..." param, used across the page */}}
+{{ $accent := "purple" }}
+{{ with .Params.color }}{{ if findRE `^bg-[a-z]+-50` . }}{{ $accent = replaceRE `^bg-([a-z]+)-50.*$` "$1" . }}{{ end }}{{ end }}
+
+<div class="min-h-screen bg-gray-50 dark:bg-[#0A0E27] font-sans pb-16">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 md:pt-6 space-y-10 sm:space-y-12 md:space-y-14 animate-fade-in-up">
+
+  <!-- ═══ HERO (same card as /tools/) ═══ -->
+  <div id="heroSection" {{ if .Params.hero }}data-rendered="server"{{ end }}>
+    {{ with .Params.hero }}
+    <div class="relative bg-white dark:bg-[#141B3D] rounded-2xl p-4 sm:p-6 md:p-8 border border-gray-200/80 dark:border-gray-700/50 shadow-sm overflow-hidden group">
+      <!-- Ambient Background Glows -->
+      <div class="absolute -top-32 -right-32 w-80 h-80 bg-{{ $accent }}-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-{{ $accent }}-500/15 transition-colors duration-700"></div>
+      <div class="absolute -bottom-32 -left-32 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-purple-500/15 transition-colors duration-700"></div>
+
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
+        <div class="max-w-2xl min-w-0">
+          <div class="flex items-center gap-3 mb-2 sm:mb-3">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-xl sm:rounded-2xl bg-gradient-to-r from-{{ $accent }}-500 to-{{ $accent }}-600 text-white flex items-center justify-center shadow-lg shadow-{{ $accent }}-500/20">
+              <i data-lucide="{{ .icon | default $.Params.icon }}" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+            </div>
+            <div class="min-w-0">
+              <h1 class="text-xl sm:text-3xl md:text-4xl font-black text-gray-900 dark:text-white tracking-tight leading-tight">
+                {{ .title | default $.Title }}
+              </h1>
+            </div>
+          </div>
+          <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+            {{ .subtitle | default $.Description }}
+          </p>
+        </div>
+
+        <!-- Favourite + Share -->
+        <div class="w-full md:w-auto md:self-center shrink-0 grid grid-cols-2 md:flex items-center gap-2">
+          <button type="button" id="toolFavBtn" onclick="toggleThisToolFavourite()" aria-pressed="false"
+            class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-[#0F1535] border border-gray-200 dark:border-gray-700/60 text-gray-700 dark:text-gray-200 font-semibold text-xs sm:text-sm shadow-sm hover:border-amber-300 hover:text-amber-600 dark:hover:border-amber-500/50 dark:hover:text-amber-400 hover:-translate-y-0.5 active:scale-95 transition-all duration-300"
+            title="Add to favourites">
+            <span id="toolFavIcon" class="inline-flex"><i data-lucide="star" class="w-4 h-4"></i></span>
+            <span id="toolFavText">Favourite</span>
+          </button>
+          <button type="button" id="toolShareBtn" onclick="shareThisTool()"
+            class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-br from-slate-600 to-slate-800 hover:from-slate-500 hover:to-slate-700 text-white font-semibold text-xs sm:text-sm shadow-md shadow-slate-500/20 hover:shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all duration-300"
+            title="Share this page" aria-label="Share">
+            <span id="toolShareIcon" class="inline-flex"><i data-lucide="share-2" class="w-4 h-4"></i></span>
+            <span id="toolShareText">Share</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    {{ end }}
+  </div>
+
+  <!-- ═══ THE TOOL ITSELF (content file, untouched) ═══ -->
+  <div id="toolInteractiveSection" class="!mt-4 sm:!mt-6">
+    <script>
+      // Sections are rendered server-side by Hugo; tool scripts still call this legacy client renderer.
+      window.renderToolSections = window.renderToolSections || function () {};
+    </script>
+    {{ .Content }}
+  </div>
+
+  <!-- Similar Tools (filled by similar-tools.js) -->
+  <div id="similarToolsSection" class="empty:hidden"></div>
+
+  <!-- ═══ ABOUT THIS TOOL ═══ -->
+  {{ with .Params.whatIs }}
+  <section id="whatIsSection">
+    <h2 class="text-xl sm:text-2xl font-black tracking-tight text-gray-900 dark:text-white mb-4">{{ .title }}</h2>
+    <div class="bg-white dark:bg-[#141B3D] p-4 sm:p-6 rounded-xl border border-gray-100 dark:border-gray-700/50 shadow-sm">
+      <div class="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed [&_strong]:text-gray-900 dark:[&_strong]:text-white">
+        {{ .content | safeHTML }}
+      </div>
+    </div>
+  </section>
+  {{ else }}
+  <div id="whatIsSection" class="empty:hidden"></div>
+  {{ end }}
+
+  <!-- ═══ WHY USE ═══ -->
+  {{ with .Params.whyUse }}
+  {{ $palette := slice "blue" "purple" "emerald" "amber" }}
+  {{ $defaultIcons := slice "shield" "settings" "file-type" "zap" }}
+  <section id="whyUseSection">
+    <h2 class="text-xl sm:text-2xl font-black tracking-tight text-gray-900 dark:text-white mb-4">{{ .title }}</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      {{ range $idx, $item := .items }}
+      {{ $c := index $palette (mod $idx 4) }}
+      <div class="group flex items-start gap-3 sm:block bg-white dark:bg-[#141B3D] p-3.5 sm:p-5 rounded-xl border border-gray-100 dark:border-gray-700/50 shadow-sm hover:shadow-lg hover:shadow-{{ $c }}-500/10 hover:-translate-y-0.5 hover:border-{{ $c }}-300 dark:hover:border-{{ $c }}-500/50 transition-all duration-300">
+        <div class="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-{{ $c }}-400 to-{{ $c }}-600 text-white flex items-center justify-center shadow-md shadow-{{ $c }}-500/25 sm:mb-3 group-hover:scale-110 transition-transform duration-300">
+          <i data-lucide="{{ $item.icon | default (index $defaultIcons (mod $idx 4)) }}" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h3 class="text-sm sm:text-base font-bold text-gray-900 dark:text-white mb-0.5 sm:mb-1">{{ $item.title }}</h3>
+          <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{{ $item.desc }}</p>
+        </div>
+      </div>
+      {{ end }}
+    </div>
+  </section>
+  {{ else }}
+  <div id="whyUseSection" class="empty:hidden"></div>
+  {{ end }}
+
+  <!-- ═══ HOW TO USE ═══ -->
+  {{ with .Params.howToUse }}
+  <section id="howToUseSection">
+    <h2 class="text-xl sm:text-2xl font-black tracking-tight text-gray-900 dark:text-white mb-4">{{ .title }}</h2>
+    {{ $n := len .steps }}
+    <ol class="grid grid-cols-1 sm:grid-cols-2 {{ if eq $n 3 }}lg:grid-cols-3{{ else if eq $n 5 }}lg:grid-cols-5{{ else if ge $n 4 }}lg:grid-cols-4{{ end }} gap-3 sm:gap-4">
+      {{ range $idx, $step := .steps }}
+      <li class="group relative flex items-start gap-3 sm:block bg-white dark:bg-[#141B3D] p-3.5 sm:p-5 rounded-xl border border-gray-100 dark:border-gray-700/50 shadow-sm hover:shadow-lg hover:shadow-{{ $accent }}-500/10 hover:-translate-y-0.5 hover:border-{{ $accent }}-300 dark:hover:border-{{ $accent }}-500/50 transition-all duration-300">
+        <div class="shrink-0 flex items-center justify-between sm:mb-3">
+          <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-{{ $accent }}-400 to-{{ $accent }}-600 text-white flex items-center justify-center shadow-md shadow-{{ $accent }}-500/25 group-hover:scale-110 transition-transform duration-300">
+            <i data-lucide="{{ $step.icon | default "wand-2" }}" class="w-5 h-5"></i>
+          </span>
+          <span class="hidden sm:inline text-xs font-bold text-gray-400 dark:text-gray-500">Step {{ add $idx 1 }}</span>
+        </div>
+        <div class="min-w-0">
+          <span class="sm:hidden block text-[11px] font-bold uppercase tracking-wide text-gray-400 dark:text-gray-500">Step {{ add $idx 1 }}</span>
+          <h3 class="text-sm sm:text-base font-bold text-gray-900 dark:text-white mb-0.5 sm:mb-1">{{ $step.title }}</h3>
+          <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{{ $step.desc }}</p>
+        </div>
+      </li>
+      {{ end }}
+    </ol>
+  </section>
+  {{ else }}
+  <div id="howToUseSection" class="empty:hidden"></div>
+  {{ end }}
+
+  <!-- ═══ FEATURES ═══ -->
+  {{ with .Params.features }}
+  <section id="featuresSection">
+    <h2 class="text-xl sm:text-2xl font-black tracking-tight text-gray-900 dark:text-white mb-4">Features</h2>
+    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+      {{ range . }}
+      <li class="flex items-center gap-3 p-3.5 bg-white dark:bg-[#141B3D] rounded-xl border border-gray-100 dark:border-gray-700/50 shadow-sm">
+        <span class="w-8 h-8 shrink-0 rounded-lg bg-gradient-to-br from-emerald-400 to-emerald-600 text-white flex items-center justify-center shadow-md shadow-emerald-500/25">
+          <i data-lucide="check" class="w-4 h-4"></i>
+        </span>
+        <span class="text-sm text-gray-700 dark:text-gray-200 leading-snug">{{ . }}</span>
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ else }}
+  <div id="featuresSection" class="empty:hidden"></div>
+  {{ end }}
+
+  <!-- ═══ FAQ ═══ -->
+  {{ with .Params.faq }}
+  <section id="faqSection">
+    <h2 class="text-xl sm:text-2xl font-black tracking-tight text-gray-900 dark:text-white mb-4">Frequently Asked Questions</h2>
+    <div class="space-y-3">
+      {{ range . }}
+      <div class="faq-item bg-white dark:bg-[#141B3D] rounded-xl border border-gray-100 dark:border-gray-700/50 shadow-sm hover:border-{{ $accent }}-300 dark:hover:border-{{ $accent }}-500/50 transition-colors duration-300">
+        <button type="button" class="w-full px-4 sm:px-5 py-3.5 sm:py-4 text-left flex items-center justify-between gap-4 text-gray-900 dark:text-white font-semibold text-sm sm:text-base hover:text-{{ $accent }}-600 dark:hover:text-{{ $accent }}-400 transition-colors">
+          <span>{{ .q }}</span>
+          <span class="w-7 h-7 shrink-0 rounded-full bg-[#F8FAFC] dark:bg-[#0F1535] border border-gray-200/80 dark:border-gray-700/50 flex items-center justify-center">
+            <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500 dark:text-gray-400 faq-icon transition-transform duration-300"></i>
+          </span>
+        </button>
+        <div class="faq-content overflow-hidden transition-all duration-300 ease-in-out" style="max-height: 0;">
+          <p class="px-4 sm:px-5 pb-4 pr-12 sm:pr-14 text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">{{ .a }}</p>
+        </div>
+      </div>
+      {{ end }}
+    </div>
+  </section>
+  {{ else }}
+  <div id="faqSection" class="empty:hidden"></div>
+  {{ end }}
+</div>
+</div>
+
+<script>
+  /* Hero actions: favourite + share */
+  function setToolFavUI(isFav) {
+    const btn = document.getElementById('toolFavBtn');
+    const text = document.getElementById('toolFavText');
+    const icon = document.getElementById('toolFavIcon');
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', String(isFav));
+    btn.title = isFav ? 'Remove from favourites' : 'Add to favourites';
+    text.textContent = isFav ? 'Favourited' : 'Favourite';
+    btn.classList.toggle('text-amber-600', isFav);
+    btn.classList.toggle('dark:text-amber-400', isFav);
+    btn.classList.toggle('border-amber-300', isFav);
+    icon.innerHTML = `<i data-lucide="star" class="w-4 h-4 ${isFav ? 'fill-current text-amber-500' : ''}"></i>`;
+    if (window.lucide) lucide.createIcons();
+  }
+
+  async function toggleThisToolFavourite() {
+    const tool = window.CSRGO_TOOL_INFO;
+    if (!tool || !window.toolsDB) return;
+    const nowFav = await window.toolsDB.toggleFavourite(tool);
+    setToolFavUI(nowFav);
+  }
+
+  function shareThisTool() {
+    const url = window.location.href;
+    const done = () => {
+      document.getElementById('toolShareText').textContent = 'Copied!';
+      document.getElementById('toolShareIcon').innerHTML = '<i data-lucide="check" class="w-4 h-4"></i>';
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => {
+        document.getElementById('toolShareText').textContent = 'Share';
+        document.getElementById('toolShareIcon').innerHTML = '<i data-lucide="share-2" class="w-4 h-4"></i>';
+        if (window.lucide) lucide.createIcons();
+      }, 2000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done).catch(() => {});
+    } else {
+      const input = document.createElement('input');
+      input.value = url;
+      document.body.appendChild(input);
+      input.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      input.remove();
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    const tool = window.CSRGO_TOOL_INFO;
+    if (!tool || !window.toolsDB) {
+      const favBtn = document.getElementById('toolFavBtn');
+      if (favBtn && !tool) favBtn.classList.add('hidden');
+      return;
+    }
+    try { setToolFavUI(await window.toolsDB.isFavourite(tool.id)); } catch (e) {}
+  });
+</script>
+<script>
+  if (window.tools) {
+    const baseSlug = "{{ .File.BaseFileName }}";
+    window.CSRGO_TOOL_INFO = window.tools.find(
+      t => t.id === baseSlug || t.url === `tools/${baseSlug}/` || t.url === `tools/${baseSlug}.html` || t.url.includes(baseSlug)
+    );
+    if (window.CSRGO_TOOL_INFO && window.toolsDB) {
+      window.toolsDB.recordRecent(window.CSRGO_TOOL_INFO);
+    }
+  }
+
+  // Setup FAQ accordion click handler
+  document.addEventListener('DOMContentLoaded', () => {
+    let activeFaq = null;
+    document.querySelectorAll(".faq-item").forEach((item) => {
+      const btn = item.querySelector("button");
+      const content = item.querySelector(".faq-content");
+      // Look the arrow up on each click: Lucide may re-render icons after load
+      const getIcon = () => item.querySelector(".faq-icon");
+
+      btn.addEventListener("click", () => {
+        if (activeFaq === item) {
+          content.style.maxHeight = "0";
+          getIcon().style.transform = "rotate(0deg)";
+          activeFaq = null;
+          return;
+        }
+        if (activeFaq) {
+          const prevContent = activeFaq.querySelector(".faq-content");
+          const prevIcon = activeFaq.querySelector(".faq-icon");
+          if (prevContent) prevContent.style.maxHeight = "0";
+          if (prevIcon) prevIcon.style.transform = "rotate(0deg)";
+        }
+        content.style.maxHeight = content.scrollHeight + "px";
+        getIcon().style.transform = "rotate(180deg)";
+        activeFaq = item;
+      });
+    });
+    // Keep an open answer fully visible when the width changes (e.g. phone rotation)
+    window.addEventListener("resize", () => {
+      if (!activeFaq) return;
+      const c = activeFaq.querySelector(".faq-content");
+      if (c) c.style.maxHeight = c.scrollHeight + "px";
+    });
+  });
+</script>
+<script src="{{ "components/similar-tools.js" | relURL }}?v={{ (os.Stat "static/components/similar-tools.js").ModTime.Unix }}"></script>
+{{ if .Params.tool_data_file }}
+{{ $toolDataVar := .Params.tool_data_var | default (printf "%s_DATA" (.File.BaseFileName | replaceRE "-" "_" | upper)) }}
+<script src="{{ .Params.tool_data_file | relURL }}"></script>
+<script>
+  window.CSRGO_TOOL_NAME = "{{ $toolDataVar }}";
+</script>
+<script src="{{ "components/tool-sections.js" | relURL }}"></script>
+{{ end }}
+{{ end }}
