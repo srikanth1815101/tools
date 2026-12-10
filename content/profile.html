@@ -15,11 +15,11 @@ description: "Your personal command center. Access favourite tools and recently 
       <div id="name-display" class="relative">
         <h1 class="text-4xl sm:text-5xl md:text-6xl font-black text-gray-900 dark:text-white tracking-tight leading-[1.1] break-words">
           Hello, <span id="profile-name" class="bg-clip-text text-transparent bg-gradient-to-r from-blue-500 to-purple-600">Explorer</span>!
-          <span class="inline-block" aria-hidden="true">👋</span>
+          <span class="whitespace-nowrap"><span class="inline-block" aria-hidden="true">👋</span>
           <button type="button" id="edit-name-btn" onclick="startEditName()" title="Edit your name" aria-label="Edit your name"
             class="inline-flex align-middle w-9 h-9 sm:w-10 sm:h-10 rounded-xl text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-500/10 items-center justify-center transition-colors">
             <i data-lucide="pencil" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-          </button>
+          </button></span>
         </h1>
       </div>
 
@@ -44,10 +44,10 @@ description: "Your personal command center. Access favourite tools and recently 
 
     <!-- ═══ 2. FAVOURITE TOOLS ═══ -->
     <section id="favourites" class="scroll-mt-28">
-      <div class="flex items-center justify-between gap-4 mb-4">
+      <div class="flex items-center justify-between gap-4 mb-4 sm:mb-5">
         <div class="min-w-0">
-          <h2 class="text-lg sm:text-xl font-black tracking-tight text-gray-900 dark:text-white">Favourite Tools</h2>
-          <p id="fav-subtitle" class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">Tap the star on any tool to pin it here</p>
+          <h2 class="text-xl sm:text-2xl font-black tracking-tight text-gray-900 dark:text-white">Favourite Tools</h2>
+          <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">Tap the star on any tool to pin it here</p>
         </div>
         <a href="/tools/" class="group shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-[#141B3D] border border-gray-200 dark:border-gray-700/60 text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-200 shadow-sm hover:border-purple-300 hover:text-purple-600 dark:hover:border-purple-500/50 dark:hover:text-purple-400 transition-colors duration-200">
           Browse tools
@@ -57,19 +57,26 @@ description: "Your personal command center. Access favourite tools and recently 
 
       <div id="favourites-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 hidden"></div>
 
-      <!-- Empty: suggest popular tools the user can star right away -->
-      <div id="favourites-empty" class="hidden">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-2.5">Popular picks to get started</p>
-        <div id="suggested-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"></div>
+      <div id="favourites-empty" class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left p-6 sm:p-8 rounded-2xl border-2 border-dashed border-gray-200 dark:border-gray-700/60 bg-white/60 dark:bg-[#141B3D]/50">
+        <div class="w-12 h-12 shrink-0 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-white flex items-center justify-center shadow-md shadow-amber-500/30">
+          <i data-lucide="star" class="w-6 h-6"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <h3 class="font-bold text-gray-900 dark:text-white">No favourites yet</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">Star the tools you use most and they will show up here for one-click access.</p>
+        </div>
+        <a href="/tools/" class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white text-sm font-semibold shadow-md shadow-purple-500/20 hover:shadow-lg hover:-translate-y-0.5 transition-all">
+          Find tools <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
       </div>
     </section>
 
     <!-- ═══ 3. RECENTLY USED ═══ -->
     <section id="recent" class="scroll-mt-28">
-      <div class="flex items-center justify-between gap-4 mb-4">
+      <div class="flex items-center justify-between gap-4 mb-4 sm:mb-5">
         <div class="min-w-0">
-          <h2 class="text-lg sm:text-xl font-black tracking-tight text-gray-900 dark:text-white">Recently Used</h2>
-          <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">The last tools you opened, newest first</p>
+          <h2 class="text-xl sm:text-2xl font-black tracking-tight text-gray-900 dark:text-white">Recently Used</h2>
+          <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">The last tools you opened, newest first</p>
         </div>
         <button type="button" id="clear-recent-btn" onclick="clearAllRecent()"
           class="hidden shrink-0 items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-[#141B3D] border border-gray-200 dark:border-gray-700/60 text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-200 shadow-sm hover:border-red-300 hover:text-red-600 dark:hover:border-red-500/50 dark:hover:text-red-400 transition-colors duration-200">
@@ -80,10 +87,17 @@ description: "Your personal command center. Access favourite tools and recently 
 
       <div id="recent-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 hidden"></div>
 
-      <!-- Empty: one quiet line -->
-      <div id="recent-empty" class="hidden flex items-center gap-3 px-4 py-3.5 rounded-xl bg-white dark:bg-[#141B3D] border border-gray-100 dark:border-gray-700/50 text-sm text-gray-500 dark:text-gray-400">
-        <i data-lucide="history" class="w-4 h-4 shrink-0 text-blue-500"></i>
-        Nothing here yet. Tools you open will appear here automatically.
+      <div id="recent-empty" class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left p-6 sm:p-8 rounded-2xl border-2 border-dashed border-gray-200 dark:border-gray-700/60 bg-white/60 dark:bg-[#141B3D]/50">
+        <div class="w-12 h-12 shrink-0 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 text-white flex items-center justify-center shadow-md shadow-blue-500/30">
+          <i data-lucide="history" class="w-6 h-6"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <h3 class="font-bold text-gray-900 dark:text-white">No history yet</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">Tools you open are remembered here automatically, so you can jump back in.</p>
+        </div>
+        <a href="/tools/" class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-sm font-semibold shadow-md shadow-blue-500/20 hover:shadow-lg hover:-translate-y-0.5 transition-all">
+          Start using tools <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
       </div>
     </section>
 
@@ -97,7 +111,6 @@ description: "Your personal command center. Access favourite tools and recently 
 
 <script>
   const NAME_KEY = 'csrgo-nickname';
-  const SUGGESTED_IDS = ['json-formatter', 'password-generator', 'image-compressor', 'word-counter', 'percentage-calculator', 'qr-generator'];
   let profileFavIds = new Set();
 
   /* ---------- helpers ---------- */
@@ -207,16 +220,6 @@ description: "Your personal command center. Access favourite tools and recently 
     if (!favs.length) {
       grid.classList.add('hidden');
       empty.classList.remove('hidden');
-      // Suggest popular tools the user can star straight from here
-      const picks = SUGGESTED_IDS
-        .map(id => (window.tools || []).find(t => t.id === id))
-        .filter(Boolean)
-        .slice(0, 6);
-      document.getElementById('suggested-grid').innerHTML = picks.map(t => {
-        const tool = resolveTool(t);
-        return toolCard(tool, escapeHtml(tool.description), starButton(tool.id, false));
-      }).join('');
-      refreshIcons();
       return;
     }
     empty.classList.add('hidden');
