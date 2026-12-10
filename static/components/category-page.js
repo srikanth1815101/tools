@@ -232,33 +232,58 @@ function renderOtherCategories(currentCategoryId) {
   if (!otherContainer) return;
 
   otherContainer.innerHTML = `
-    <div class="flex items-end justify-between gap-4 mb-4 sm:mb-6">
-      <div>
-        <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white">Other Categories</h2>
-        <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">Explore more tool collections</p>
-      </div>
-      <a href="/tools/" class="shrink-0 inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-blue-600 dark:text-blue-400 hover:underline">
-        All tools <i data-lucide="arrow-right" class="w-4 h-4"></i>
-      </a>
-    </div>
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-      ${otherCats
-        .map(cat => {
-          const a = getCategoryAccent(cat.id);
-          const count = (window.tools || []).filter(t => t.category === cat.id).length;
-          return `
-        <a href="/categories/${cat.id}/" class="group flex flex-col items-start gap-3 p-4 max-md:[&:last-child:nth-child(odd)]:col-span-2 bg-white dark:bg-[#141B3D] rounded-2xl border border-gray-100 dark:border-gray-700/50 shadow-sm hover:shadow-lg hover:shadow-${a}-500/15 hover:-translate-y-0.5 hover:border-${a}-300 dark:hover:border-${a}-500/50 active:scale-[0.98] transition-all duration-300">
-          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-${a}-400 to-${a}-600 text-white flex items-center justify-center shadow-md shadow-${a}-500/30 group-hover:scale-110 transition-transform duration-300">
-            <i data-lucide="${cat.icon}" class="w-5 h-5"></i>
+    <div class="relative bg-white dark:bg-[#141B3D] rounded-2xl p-5 sm:p-6 md:p-8 border border-gray-200/80 dark:border-gray-700/50 shadow-sm overflow-hidden">
+      <div class="absolute -top-32 -left-32 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-32 -right-32 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- Section header -->
+      <div class="relative flex items-center justify-between gap-4 mb-5 sm:mb-6">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-xl bg-gradient-to-r from-purple-500 to-blue-600 text-white flex items-center justify-center shadow-lg shadow-purple-500/20">
+            <i data-lucide="layers" class="w-5 h-5"></i>
           </div>
-          <div class="min-w-0 w-full">
-            <h3 class="text-sm sm:text-base font-bold text-gray-900 dark:text-white leading-snug group-hover:text-${a}-600 dark:group-hover:text-${a}-400 transition-colors">${cat.name}</h3>
-            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">${count} tools</p>
+          <div class="min-w-0">
+            <h2 class="text-lg sm:text-xl md:text-2xl font-black tracking-tight text-gray-900 dark:text-white leading-tight">Explore Other Categories</h2>
+            <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5 truncate">More free tool collections, all client-side</p>
           </div>
+        </div>
+        <a href="/tools/" class="hidden sm:inline-flex shrink-0 items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 text-sm font-bold hover:bg-blue-100 dark:hover:bg-blue-500/20 transition-colors">
+          All tools <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </a>
-      `;
-        })
-        .join("")}
+      </div>
+
+      <!-- Category rows (same card language as the tool cards) -->
+      <div class="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        ${otherCats
+          .map(cat => {
+            const a = getCategoryAccent(cat.id);
+            const count = (window.tools || []).filter(t => t.category === cat.id).length;
+            return `
+          <a href="/categories/${cat.id}/" class="group relative flex items-center gap-3.5 p-3.5 bg-[#F8FAFC] dark:bg-[#0F1535] rounded-xl border border-gray-100 dark:border-gray-700/50 hover:bg-white dark:hover:bg-[#1A224D] hover:shadow-lg hover:shadow-${a}-500/15 hover:-translate-y-0.5 hover:border-${a}-300 dark:hover:border-${a}-500/50 active:scale-[0.99] transition-all duration-300 overflow-hidden">
+            <div class="relative w-11 h-11 shrink-0 rounded-xl bg-gradient-to-br from-${a}-400 to-${a}-600 text-white flex items-center justify-center shadow-md shadow-${a}-500/30 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+              <i data-lucide="${cat.icon}" class="w-5 h-5"></i>
+            </div>
+            <div class="relative min-w-0 flex-1">
+              <h3 class="text-sm sm:text-[15px] font-bold text-gray-900 dark:text-white truncate group-hover:text-${a}-600 dark:group-hover:text-${a}-400 transition-colors">${cat.name}</h3>
+              <p class="text-xs text-gray-500 dark:text-gray-400 truncate mt-0.5">${cat.description}</p>
+            </div>
+            <span class="relative shrink-0 text-[11px] font-bold px-2 py-1 rounded-lg bg-${a}-50 dark:bg-${a}-500/10 text-${a}-600 dark:text-${a}-400">${count}</span>
+          </a>
+        `;
+          })
+          .join("")}
+        <!-- All tools tile (completes the grid; shown on phones in place of the header link) -->
+        <a href="/tools/" class="group relative flex items-center gap-3.5 p-3.5 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-md shadow-purple-500/20 hover:shadow-lg hover:shadow-purple-500/30 hover:-translate-y-0.5 active:scale-[0.99] transition-all duration-300">
+          <div class="w-11 h-11 shrink-0 rounded-xl bg-white/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+            <i data-lucide="layout-grid" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <h3 class="text-sm sm:text-[15px] font-bold truncate">All Tools</h3>
+            <p class="text-xs text-white/80 truncate mt-0.5">Browse the full library</p>
+          </div>
+          <i data-lucide="arrow-right" class="w-5 h-5 shrink-0 group-hover:translate-x-1 transition-transform"></i>
+        </a>
+      </div>
     </div>
   `;
 
