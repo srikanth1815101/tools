@@ -234,16 +234,14 @@ function renderOtherCategories(currentCategoryId) {
   otherContainer.innerHTML = `
     <div class="flex items-center justify-between gap-4 mb-4 sm:mb-5">
       <div class="min-w-0">
-        <h2 class="flex items-center gap-2 text-xl sm:text-2xl font-black tracking-tight text-gray-900 dark:text-white">
+        <h2 class="text-xl sm:text-2xl font-black tracking-tight text-gray-900 dark:text-white">
           Other Categories
-          <span class="text-[11px] sm:text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 dark:bg-purple-500/15 dark:text-purple-300">${otherCats.length}</span>
         </h2>
         <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">Browse more free tool collections</p>
       </div>
-      <a href="/tools/" class="group shrink-0 inline-flex items-center gap-2 pl-3 pr-3.5 sm:pl-3.5 sm:pr-4 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white text-xs sm:text-sm font-semibold shadow-md shadow-purple-500/20 hover:shadow-lg hover:shadow-purple-500/30 hover:-translate-y-0.5 active:scale-95 transition-all duration-300">
-        <i data-lucide="layout-grid" class="w-4 h-4"></i>
-        <span><span class="hidden sm:inline">View all</span><span class="sm:hidden">All</span> tools</span>
-        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+      <a href="/tools/" class="group shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-[#141B3D] border border-gray-200 dark:border-gray-700/60 text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-200 shadow-sm hover:border-purple-300 hover:text-purple-600 dark:hover:border-purple-500/50 dark:hover:text-purple-400 transition-colors duration-200">
+        View all tools
+        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
       </a>
     </div>
 
