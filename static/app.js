@@ -286,12 +286,12 @@ function renderHeroResultCard(tool) {
   const c = match ? match[1] : "blue";
   const href = tool.url.startsWith("/") ? tool.url : "/" + tool.url;
   return `
-    <a href="${href}" class="group flex items-center gap-3 p-3 bg-white dark:bg-[#141B3D] rounded-xl border border-gray-100 dark:border-gray-700/50 shadow-sm hover:shadow-md hover:border-${c}-300 dark:hover:border-${c}-500/50 transition-all duration-200">
-      <div class="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-${c}-400 to-${c}-600 text-white flex items-center justify-center shadow-md shadow-${c}-500/25">
+    <a href="${href}" class="group flex items-center gap-3.5 p-3.5 bg-white dark:bg-[#141B3D] rounded-xl border border-gray-100 dark:border-gray-700/50 shadow-sm hover:shadow-md hover:border-${c}-300 dark:hover:border-${c}-500/50 transition-all duration-200">
+      <div class="w-11 h-11 shrink-0 rounded-xl bg-gradient-to-br from-${c}-400 to-${c}-600 text-white flex items-center justify-center shadow-md shadow-${c}-500/25">
         <i data-lucide="${tool.icon || "wrench"}" class="w-5 h-5"></i>
       </div>
       <div class="min-w-0 flex-1">
-        <div class="text-sm font-bold text-gray-900 dark:text-white truncate group-hover:text-${c}-600 dark:group-hover:text-${c}-400 transition-colors">${escapeSearchHtml(tool.name)}</div>
+        <div class="text-sm sm:text-[15px] font-bold text-gray-900 dark:text-white truncate group-hover:text-${c}-600 dark:group-hover:text-${c}-400 transition-colors">${escapeSearchHtml(tool.name)}</div>
         <div class="text-xs text-gray-500 dark:text-gray-400 truncate mt-0.5">${escapeSearchHtml(tool.description || "")}</div>
       </div>
       <i data-lucide="chevron-right" class="w-4 h-4 shrink-0 text-gray-300 dark:text-gray-600 group-hover:text-${c}-500 transition-colors"></i>
@@ -331,7 +331,7 @@ function renderSearchResults(results, query) {
         <div class="flex items-center justify-between gap-3 mb-2">
           <span class="text-xs sm:text-sm font-semibold text-gray-500 dark:text-gray-400">${results.length} tool${results.length === 1 ? "" : "s"} for "<span class="text-gray-900 dark:text-white">${safeQuery}</span>"</span>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
           ${results.map(renderHeroResultCard).join("")}
         </div>`
       : `
