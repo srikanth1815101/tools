@@ -4,7 +4,7 @@
 {{ with .Params.color }}{{ if findRE `^bg-[a-z]+-50` . }}{{ $accent = replaceRE `^bg-([a-z]+)-50.*$` "$1" . }}{{ end }}{{ end }}
 
 <div class="min-h-screen bg-gray-50 dark:bg-[#0A0E27] font-sans pb-16">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 md:pt-6 space-y-6 md:space-y-8 animate-fade-in-up">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 md:pt-6 space-y-10 sm:space-y-12 md:space-y-14 animate-fade-in-up">
 
   <!-- ═══ HERO (same card as /tools/) ═══ -->
   <div id="heroSection" {{ if .Params.hero }}data-rendered="server"{{ end }}>
@@ -52,7 +52,7 @@
   </div>
 
   <!-- ═══ THE TOOL ITSELF (content file, untouched) ═══ -->
-  <div id="toolInteractiveSection">
+  <div id="toolInteractiveSection" class="!mt-4 sm:!mt-6">
     <script>
       // Sections are rendered server-side by Hugo; tool scripts still call this legacy client renderer.
       window.renderToolSections = window.renderToolSections || function () {};
@@ -61,7 +61,7 @@
   </div>
 
   <!-- Similar Tools (filled by similar-tools.js) -->
-  <div id="similarToolsSection"></div>
+  <div id="similarToolsSection" class="empty:hidden"></div>
 
   <!-- ═══ ABOUT THIS TOOL ═══ -->
   {{ with .Params.whatIs }}
@@ -74,7 +74,7 @@
     </div>
   </section>
   {{ else }}
-  <div id="whatIsSection"></div>
+  <div id="whatIsSection" class="empty:hidden"></div>
   {{ end }}
 
   <!-- ═══ WHY USE ═══ -->
@@ -99,7 +99,7 @@
     </div>
   </section>
   {{ else }}
-  <div id="whyUseSection"></div>
+  <div id="whyUseSection" class="empty:hidden"></div>
   {{ end }}
 
   <!-- ═══ HOW TO USE ═══ -->
@@ -126,7 +126,7 @@
     </ol>
   </section>
   {{ else }}
-  <div id="howToUseSection"></div>
+  <div id="howToUseSection" class="empty:hidden"></div>
   {{ end }}
 
   <!-- ═══ FEATURES ═══ -->
@@ -145,7 +145,7 @@
     </ul>
   </section>
   {{ else }}
-  <div id="featuresSection"></div>
+  <div id="featuresSection" class="empty:hidden"></div>
   {{ end }}
 
   <!-- ═══ FAQ ═══ -->
@@ -169,7 +169,7 @@
     </div>
   </section>
   {{ else }}
-  <div id="faqSection"></div>
+  <div id="faqSection" class="empty:hidden"></div>
   {{ end }}
 </div>
 </div>
