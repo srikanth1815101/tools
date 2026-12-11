@@ -1,22 +1,22 @@
 <header class="fixed top-2 sm:top-4 left-2 sm:left-4 right-2 sm:right-4 z-50 transition-all duration-300">
     <div class="max-w-7xl mx-auto">
         <div
-            class="bg-white/90 dark:bg-gray-800/90 backdrop-blur-xl border border-gray-200/50 dark:border-gray-600/50 rounded-xl sm:rounded-2xl px-4 sm:px-6 py-3 sm:py-4 shadow-lg shadow-purple-500/10 dark:shadow-purple-400/10 relative">
+            class="bg-white/90 dark:bg-gray-800/90 backdrop-blur-xl border border-gray-200/50 dark:border-gray-600/50 rounded-xl sm:rounded-2xl px-3 min-[380px]:px-4 sm:px-6 py-3 sm:py-4 shadow-lg shadow-purple-500/10 dark:shadow-purple-400/10 relative">
             <div class="flex justify-between items-center">
                 <!-- Logo and Site Title -->
-                <div class="flex items-center space-x-2 sm:space-x-3">
-                    <a href="{{ "/" | relURL }}" class="flex items-center">
+                <div class="flex items-center space-x-2 sm:space-x-3 shrink-0">
+                    <a href="{{ "/" | relURL }}" class="flex items-center whitespace-nowrap">
                         <div class="relative flex items-center justify-center p-1">
                             <img src="{{ "logo.png" | relURL }}" alt="CSRGO" class="w-6 h-6 sm:w-8 sm:h-8 relative z-10" />
                         </div>
 
                         <!-- Separator -->
-                        <div class="h-4 sm:h-6 w-px bg-gray-200 dark:bg-gray-700 mx-1.5 sm:mx-2 self-center"></div>
+                        <div class="h-4 sm:h-6 w-px bg-gray-200 dark:bg-gray-700 mx-1 min-[380px]:mx-1.5 sm:mx-2 self-center"></div>
 
                         <!-- Brand Text -->
                         <div class="h-6 sm:h-8 flex items-center overflow-visible">
                             <span
-                                class="inline-block text-xl sm:text-3xl font-black tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-blue-600 leading-none pt-0.5 pr-1.5 sm:pr-2">
+                                class="inline-block whitespace-nowrap text-base min-[340px]:text-lg min-[380px]:text-xl sm:text-3xl font-black tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-blue-600 !leading-none pt-0.5 pr-1.5 sm:pr-2">
                                 CSRGO Tools
                             </span>
                         </div>
@@ -24,7 +24,7 @@
                 </div>
 
                 <!-- Right Side Container (Nav + Actions) -->
-                <div class="flex items-center space-x-4 sm:space-x-6">
+                <div class="flex items-center space-x-1 min-[380px]:space-x-4 sm:space-x-6">
                     <!-- Desktop Navigation -->
                     <div class="hidden md:flex gap-8 text-base font-medium">
                         <a href="{{ "/" | relURL }}"
