@@ -1,16 +1,27 @@
 <meta charset="UTF-8" />
-{{- if hugo.IsProduction }}
-<!-- Google Tag Manager (production builds only, so local testing isn't counted) -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-N2V5PN9P');</script>
-<!-- End Google Tag Manager -->
-{{- end }}
+{{ partial "analytics.html" . }}
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>{{ if .Title }}{{ .Title }}{{ else }}{{ .Site.Title }}{{ end }}</title>
-<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Params.description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}{{ end }}">
+<!-- Google AdSense -->
+<meta name="google-adsense-account" content="ca-pub-9413320462078190">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9413320462078190" crossorigin="anonymous"></script>
+{{- $desc := .Description | default .Params.description | default .Site.Params.description -}}
+{{- $isTool := and .IsPage (eq .Section "tools") -}}
+{{- if $isTool -}}
+  {{- $lead := .Params.hero.subtitle | default $desc -}}
+  {{- $name := .Params.name | default .Title -}}
+  {{- $lead = strings.TrimSpace $lead -}}
+  {{- $desc = printf "%s Free online %s that runs in your browser: no uploads, no sign-up." $lead (lower $name) -}}
+  {{- if gt (len $desc) 160 }}{{ $desc = printf "%s Free, private and runs in your browser." $lead }}{{ end -}}
+  {{- if gt (len $desc) 160 }}{{ $desc = printf "%s Free and private." $lead }}{{ end -}}
+{{- end -}}
+{{- if gt (len $desc) 160 }}{{ $desc = $desc | truncate 157 }}{{ end -}}
+{{- $title := .Title | default .Site.Title -}}
+{{- if .IsHome }}{{ $title = "CSRGO Tools: Free Online Developer, Image, Text & Math Tools" }}{{ end -}}
+{{- $noindex := or (in (slice "/profile/" "/tags/" "/legal/" "/categories/") .RelPermalink) (hasPrefix .RelPermalink "/tags/") (eq .Kind "404") -}}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta name="robots" content="{{ if $noindex }}noindex, follow{{ else }}index, follow, max-image-preview:large{{ end }}">
 
 <!-- Font Awesome -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -145,49 +156,30 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="manifest" href="https://tools.csrgo.com/site.webmanifest">
 
 <!-- Open Graph / Social Media Meta Tags -->
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="CSRGO Tools">
+<meta property="og:locale" content="en_US">
 <meta property="og:image" content="{{ "logo.png" | absURL }}">
 <meta property="og:image:alt" content="CSRGO Tools Logo">
-<meta property="og:title" content="{{ if .Title }}{{ .Title }}{{ else }}{{ .Site.Title }}{{ end }}">
-<meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Params.description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}{{ end }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ "logo.png" | absURL }}">
 
-{{ if .IsHome }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": "https://tools.csrgo.com/#organization",
-  "url": "https://tools.csrgo.com",
-  "name": "CSRGO Tools",
-  "logo": {
-    "@type": "ImageObject",
-    "url": "https://tools.csrgo.com/logo.png",
-    "width": "360",
-    "height": "360"
-  },
-  "sameAs": [
-    "https://tools.csrgo.com/about.html",
-    "https://tools.csrgo.com/contact.html",
-    "https://tools.csrgo.com/blog.html"
-  ],
-  "description": "Your one-stop destination for free online tools",
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": "https://tools.csrgo.com/search?q={search_term_string}",
-    "query-input": "required name=search_term_string"
-  }
-}
-</script>
-{{ else }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "url": "https://tools.csrgo.com/",
-  "name": "CSRGO Tools",
-  "logo": "https://tools.csrgo.com/logo.png"
-}
-</script>
-{{ end }}
+{{- $org := dict "@type" "Organization" "@id" "https://csrgo.com/#organization" "name" "CSRGO" "url" "https://csrgo.com/" "logo" (dict "@type" "ImageObject" "url" ("logo.png" | absURL)) "sameAs" (slice "https://instagram.com/csrgo_com" "https://youtube.com/@csrgo_com") }}
+{{- if .IsHome }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "WebSite" "name" "CSRGO Tools" "url" ("/" | absURL) "description" $desc "publisher" $org | jsonify | safeJS }}</script>
+<script type="application/ld+json">{{ merge $org (dict "@context" "https://schema.org") | jsonify | safeJS }}</script>
+{{- else if $isTool }}
+{{- $name := .Params.name | default .Title }}
+{{- $cat := .Params.category | default "" }}
+{{- $catName := index (dict "image-tools" "Image Tools" "text-tools" "Text Tools" "developer-tools" "Developer Tools" "math-calculators" "Math & Calculators" "unit-converters" "Unit Converters" "security-tools" "Security & Encryption") $cat | default "Tools" }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "WebApplication" "name" $name "url" .Permalink "description" $desc "applicationCategory" (cond (in (slice "developer-tools" "security-tools") $cat) "DeveloperApplication" "UtilitiesApplication") "operatingSystem" "Any (runs in a web browser)" "browserRequirements" "Requires JavaScript" "isAccessibleForFree" true "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "USD") "publisher" $org | jsonify | safeJS }}</script>
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" (slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" ("/" | absURL)) (dict "@type" "ListItem" "position" 2 "name" $catName "item" (printf "/categories/%s/" $cat | absURL)) (dict "@type" "ListItem" "position" 3 "name" $name "item" .Permalink)) | jsonify | safeJS }}</script>
+{{- end }}
 
 {{ range .Params.custom_styles }}
 <link rel="stylesheet" href="{{ . }}">

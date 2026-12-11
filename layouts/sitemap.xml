@@ -7,13 +7,13 @@
     0.5  monthly  About, Contact
     0.3  yearly   Legal pages
   Left out: /profile/ (personal, stored in the visitor's browser) and the
-  automatic /tags/ and /legal/ list pages, which have no content of their own.
+  automatic /tags/, /legal/ and /categories/ list pages, which have no content of their own.
 */ -}}
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {{- range .Data.Pages }}
   {{- $path := .RelPermalink }}
-  {{- $skip := or (eq $path "/profile/") (eq $path "/tags/") (eq $path "/legal/") (hasPrefix $path "/tags/") }}
+  {{- $skip := or (eq $path "/profile/") (eq $path "/tags/") (eq $path "/legal/") (eq $path "/categories/") (hasPrefix $path "/tags/") }}
   {{- if and (not $skip) (not .Params.private) }}
     {{- $priority := "0.5" }}
     {{- $freq := "monthly" }}

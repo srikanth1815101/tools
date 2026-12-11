@@ -4,6 +4,8 @@ title = 'CSRGO Tools - Your All-in-One Tool Collection'
 enableEmoji = true
 buildFuture = true
 
+enableGitInfo = true  # page "lastmod" (sitemap) comes from the last git commit of each file
+
 [security]
   allowContent = ['^text/html$', '^text/markdown$']
 
@@ -11,6 +13,7 @@ buildFuture = true
   unsafe = true
 
 [params]
+  googleAnalytics = "G-PXZNXG3E2R"
   description = 'Your one-stop destination for free online tools and utilities. Convert, calculate, format, and optimize instantly in your browser.'
   author = 'CSRGO'
   logo = '/logo.png'

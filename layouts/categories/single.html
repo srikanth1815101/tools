@@ -1,10 +1,48 @@
 {{ define "main" }}
+{{- $cat := .File.BaseFileName -}}
+{{- $name := replaceRE ` - CSRGO Tools$` "" .Title -}}
+{{- $tools := where (where site.RegularPages "Section" "tools") "Params.category" $cat -}}
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 md:pt-6 pb-4 space-y-6 md:space-y-8 animate-fade-in-up">
-  <!-- Category Hero & Info -->
-  <div id="categoryHeroSection" class="min-h-[150px]"></div>
+  <!-- Category Hero & Info (server-rendered; category-page.js replaces it with the interactive version) -->
+  <div id="categoryHeroSection" class="min-h-[150px]">
+    <div class="text-center py-6">
+      <h1 class="text-3xl md:text-4xl font-black text-gray-900 dark:text-white mb-3">{{ $name }}</h1>
+      <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">{{ .Description }}</p>
+    </div>
+  </div>
 
-  <!-- Tools Grid -->
-  <div id="tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"></div>
+  <!-- Tools Grid (server-rendered list; replaced by tool cards when JavaScript runs) -->
+  <div id="tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+    {{- range $tools.ByTitle }}
+    <a href="{{ .RelPermalink }}" class="block p-5 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+      <h2 class="font-bold text-gray-900 dark:text-white">{{ .Params.name | default .Title }}</h2>
+      <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">{{ .Params.description }}</p>
+    </a>
+    {{- end }}
+  </div>
+
+  {{- with .Params.intro }}
+  <!-- About this category: same heading and card style as "Other Categories" -->
+  <section class="pt-6 sm:pt-10">
+    <div class="mb-4 sm:mb-5">
+      <h2 class="text-xl sm:text-2xl font-black tracking-tight text-gray-900 dark:text-white">About {{ $name }}</h2>
+      <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">What these tools are for, and how to get good results</p>
+    </div>
+    {{- $labels := slice (dict "icon" "lightbulb" "title" "What they're for") (dict "icon" "shield-check" "title" "Private by design") (dict "icon" "sparkles" "title" "Tips for better results") }}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+      {{- range $i, $p := . }}
+      {{- $l := index $labels (mod $i 3) }}
+      <div class="flex flex-col gap-3 p-4 sm:p-5 bg-white dark:bg-[#141B3D] rounded-xl border border-gray-100 dark:border-gray-700/50 shadow-sm">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-lg bg-purple-50 dark:bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0"><i data-lucide="{{ $l.icon }}" class="w-4 h-4"></i></span>
+          <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-base">{{ $l.title }}</h3>
+        </div>
+        <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{{ $p }}</p>
+      </div>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
 
   <!-- Browse Other Categories -->
   <div id="otherCategoriesSection" class="pt-6 sm:pt-10"></div>

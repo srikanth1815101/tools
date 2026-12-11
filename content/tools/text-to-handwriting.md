@@ -445,7 +445,7 @@ faq:
           <title>Handwriting Document</title>
         </head>
         <body style="margin:0;padding:0;">
-          <img src="${imgData}" style="max-width:100%;height:auto;display:block;"/>
+          <img src="${imgData}" alt="Generated handwriting page" style="max-width:100%;height:auto;display:block;"/>
         </body>
         </html>
       `;
