@@ -259,6 +259,16 @@ faq:
           </div>
         </div>
       <script>
+        // Cryptographically secure random integer in [0, max), using the browser's
+        // crypto.getRandomValues with rejection sampling so every value is equally likely.
+        function secureRandomInt(max) {
+          if (!(max > 0)) return 0;
+          const limit = Math.floor(0x100000000 / max) * max;
+          const buf = new Uint32Array(1);
+          let x;
+          do { crypto.getRandomValues(buf); x = buf[0]; } while (x >= limit);
+          return x % max;
+        }
     // Initialize Lucide icons
     lucide.createIcons();
 
@@ -366,9 +376,9 @@ faq:
             const lastChar = result[result.length - 1];
             const availableChars = chars.split('').filter(char => char !== lastChar);
             if (availableChars.length === 0) break;
-            result += availableChars[Math.floor(Math.random() * availableChars.length)];
+            result += availableChars[secureRandomInt(availableChars.length)];
           } else {
-            result += chars[Math.floor(Math.random() * chars.length)];
+            result += chars[secureRandomInt(chars.length)];
           }
         }
         

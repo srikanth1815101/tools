@@ -225,6 +225,16 @@ faq:
           </div>
         </div>
       <script>
+        // Cryptographically secure random integer in [0, max), using the browser's
+        // crypto.getRandomValues with rejection sampling so every value is equally likely.
+        function secureRandomInt(max) {
+          if (!(max > 0)) return 0;
+          const limit = Math.floor(0x100000000 / max) * max;
+          const buf = new Uint32Array(1);
+          let x;
+          do { crypto.getRandomValues(buf); x = buf[0]; } while (x >= limit);
+          return x % max;
+        }
     // Initialize Lucide icons
     lucide.createIcons();
 
@@ -301,9 +311,9 @@ faq:
             const lastChar = password[password.length - 1];
             const availableChars = chars.split('').filter(char => char !== lastChar);
             if (availableChars.length === 0) break;
-            password += availableChars[Math.floor(Math.random() * availableChars.length)];
+            password += availableChars[secureRandomInt(availableChars.length)];
           } else {
-            password += chars[Math.floor(Math.random() * chars.length)];
+            password += chars[secureRandomInt(chars.length)];
           }
         }
         
@@ -320,9 +330,9 @@ faq:
         
         let password = '';
         while (password.length < length) {
-          const word = words[Math.floor(Math.random() * words.length)];
-          const number = Math.floor(Math.random() * 1000);
-          const symbol = '!@#$%^&*'[Math.floor(Math.random() * 8)];
+          const word = words[secureRandomInt(words.length)];
+          const number = secureRandomInt(1000);
+          const symbol = '!@#$%^&*'[secureRandomInt(8)];
           
           password = word + number + symbol;
         }
@@ -334,7 +344,7 @@ faq:
       function generatePIN(length) {
         let pin = '';
         for (let i = 0; i < length; i++) {
-          pin += Math.floor(Math.random() * 10);
+          pin += secureRandomInt(10);
         }
         return pin;
       }
@@ -347,9 +357,9 @@ faq:
         let password = '';
         for (let i = 0; i < length; i++) {
           if (i % 2 === 0) {
-            password += consonants[Math.floor(Math.random() * consonants.length)];
+            password += consonants[secureRandomInt(consonants.length)];
           } else {
-            password += vowels[Math.floor(Math.random() * vowels.length)];
+            password += vowels[secureRandomInt(vowels.length)];
           }
         }
         
